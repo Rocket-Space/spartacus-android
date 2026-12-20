@@ -39,6 +39,8 @@ var status_label: Label
 var equipment_catalog: Dictionary = {}
 var equipment_owned: Dictionary = {}
 var equipped_weapon_id := ""
+var equipped_shield_id := ""
+var equipped_armor_id := ""
 var selected_weapon: Dictionary = {}
 var preview_model: Node3D
 
@@ -68,6 +70,8 @@ func _load_game() -> void:
 		selected_index = int(config.get_value("game", "selected_index", 0))
 		equipment_owned = config.get_value("game", "equipment_owned", {})
 		equipped_weapon_id = str(config.get_value("game", "equipped_weapon_id", ""))
+		equipped_shield_id = str(config.get_value("game", "equipped_shield_id", ""))
+		equipped_armor_id = str(config.get_value("game", "equipped_armor_id", ""))
 	if roster.is_empty():
 		roster = [{
 			"id": "gannicus", "name": "Gannicus",
@@ -90,6 +94,8 @@ func _save_game() -> void:
 	config.set_value("game", "selected_index", selected_index)
 	config.set_value("game", "equipment_owned", equipment_owned)
 	config.set_value("game", "equipped_weapon_id", equipped_weapon_id)
+	config.set_value("game", "equipped_shield_id", equipped_shield_id)
+	config.set_value("game", "equipped_armor_id", equipped_armor_id)
 	var error := config.save(SAVE_PATH)
 	if error != OK:
 		push_error("Could not save game: " + str(error))
@@ -491,6 +497,102 @@ func _build_arsenal() -> void:
 		row.add_child(action)
 		page.add_child(row)
 
+	_build_defense_equipment_section("shields", "ESCUDOS · DEFENSA")
+	_build_defense_equipment_section("armor", "ARMADURAS · PROTECCIÓN")
+
+func _build_defense_equipment_section(category: String, section_title: String) -> void:
+	var items: Array = equipment_catalog.get("categories", {}).get(category, [])
+	page.add_child(_heading(section_title))
+	if items.is_empty():
+		var empty := Label.new()
+		empty.text = "Sin entradas verificadas en el catálogo."
+		empty.add_theme_color_override("font_color", C_MUTED)
+		page.add_child(empty)
+		return
+	for item in items:
+		var item_id := str(item.get("id", ""))
+		var is_shield := category == "shields"
+		var equipped_id := equipped_shield_id if is_shield else equipped_armor_id
+		var owned := equipment_owned.has(item_id)
+		var uses_left := int(equipment_owned.get(item_id, 0))
+		var cost: Dictionary = item.get("cost", {})
+		var currency := str(cost.get("currency", "Denarii"))
+		var amount := int(cost.get("amount", 0))
+		var card := _panel()
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		card.add_child(row)
+		if is_shield:
+			var preview := TextureRect.new()
+			preview.custom_minimum_size = Vector2(76, 88)
+			preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			var preview_path := "res://recursos/imagenes/equipamiento/%s.png" % item_id
+			if ResourceLoader.exists(preview_path):
+				preview.texture = load(preview_path)
+			row.add_child(preview)
+		var info := Label.new()
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		info.text = "%s\nDEF %d · ATQ %d · %s\n%d usos%s" % [
+			str(item.get("name", item_id)), int(item.get("defense", 0)),
+			int(item.get("attack", 0)), str(item.get("weight", "—")),
+			int(item.get("uses", 0)), (" · RESTAN %d" % uses_left) if owned else ""]
+		info.add_theme_color_override("font_color", C_TEXT)
+		row.add_child(info)
+		var action := Button.new()
+		action.custom_minimum_size = Vector2(104, 48)
+		if equipped_id == item_id:
+			action.text = "EQUIPADO"
+			action.disabled = true
+		elif owned:
+			action.text = "EQUIPAR"
+			action.disabled = uses_left <= 0
+		else:
+			action.text = "COMPRAR\n%d %s" % [amount, "D" if currency == "Denarii" else "I"]
+			action.disabled = (denarii < amount) if currency == "Denarii" else (influence < amount)
+		action.pressed.connect(_purchase_or_equip_defense.bind(item, category))
+		row.add_child(action)
+		page.add_child(card)
+
+func _purchase_or_equip_defense(item: Dictionary, category: String) -> void:
+	var item_id := str(item.get("id", ""))
+	if item_id.is_empty():
+		return
+	if not equipment_owned.has(item_id):
+		var cost: Dictionary = item.get("cost", {})
+		var amount := int(cost.get("amount", 0))
+		if str(cost.get("currency", "Denarii")) == "Influence":
+			if influence < amount:
+				_set_status("No tienes influencia suficiente.")
+				return
+			influence -= amount
+		else:
+			if denarii < amount:
+				_set_status("No tienes denarios suficientes.")
+				return
+			denarii -= amount
+		equipment_owned[item_id] = int(item.get("uses", 1))
+	if int(equipment_owned.get(item_id, 0)) <= 0:
+		_set_status("Este equipo ya no tiene usos. Compra otra unidad.")
+		return
+	if category == "shields":
+		equipped_shield_id = item_id
+	else:
+		equipped_armor_id = item_id
+	_save_game()
+	_set_status("%s equipado." % str(item.get("name", "Equipo")))
+	_show_tab("arsenal")
+
+func _get_equipment_item(category: String, item_id: String) -> Dictionary:
+	if item_id.is_empty():
+		return {}
+	var categories: Dictionary = equipment_catalog.get("categories", {})
+	for item in categories.get(category, []):
+		if str(item.get("id", "")) == item_id:
+			return item
+	return {}
+
 func _purchase_or_equip_weapon(item: Dictionary) -> void:
 	var item_id := str(item.get("id", ""))
 	if item_id.is_empty():
@@ -579,24 +681,36 @@ func _fight() -> void:
 				if str(weapon.get("id", "")) == equipped_weapon_id:
 					weapon_attack = int(weapon.get("attack", 0))
 					break
-	var own_power := float(fighter.get("speed", 1)) + float(fighter.get("brawn", 1)) * 2.0 + float(fighter.get("vitality", 1)) * 0.55 + float(weapon_attack) + randf_range(-4.0, 4.0)
+	var shield := _get_equipment_item("shields", equipped_shield_id)
+	var armor := _get_equipment_item("armor", equipped_armor_id)
+	var shield_attack := int(shield.get("attack", 0)) if not shield.is_empty() else 0
+	var defense_rating := int(shield.get("defense", 0)) + int(armor.get("defense", 0))
+	var own_power := float(fighter.get("speed", 1)) + float(fighter.get("brawn", 1)) * 2.0 + float(fighter.get("vitality", 1)) * 0.55 + float(weapon_attack + shield_attack) + randf_range(-4.0, 4.0)
 	if not equipped_weapon_id.is_empty() and equipment_owned.has(equipped_weapon_id):
 		equipment_owned[equipped_weapon_id] = maxi(0, int(equipment_owned[equipped_weapon_id]) - 1)
 		if int(equipment_owned[equipped_weapon_id]) <= 0:
 			equipped_weapon_id = ""
 	var enemy_power := randf_range(19.0, 29.0)
 	var won := own_power >= enemy_power
+	var incoming_damage := maxi(3, 18 - defense_rating * 2)
+	for equipped_id in [equipped_shield_id, equipped_armor_id]:
+		if not equipped_id.is_empty() and equipment_owned.has(equipped_id):
+			equipment_owned[equipped_id] = maxi(0, int(equipment_owned[equipped_id]) - 1)
+	if int(equipment_owned.get(equipped_shield_id, 0)) <= 0:
+		equipped_shield_id = ""
+	if int(equipment_owned.get(equipped_armor_id, 0)) <= 0:
+		equipped_armor_id = ""
 	var result_text := ""
 	if won:
 		fighter["wins"] = int(fighter.get("wins", 0)) + 1
 		denarii += 12
 		influence += 2
 		fighter["health"] = maxi(1, int(fighter.get("health", 100)) - 5)
-		result_text = "VICTORIA\n%s ha vencido. Recompensa: 12 denarios y 2 de influencia." % fighter.name
+		result_text = "VICTORIA\n%s ha vencido. Recompensa: 12 denarios y 2 de influencia. Defensa equipada: %d." % [fighter.name, defense_rating]
 	else:
 		fighter["losses"] = int(fighter.get("losses", 0)) + 1
-		fighter["health"] = maxi(1, int(fighter.get("health", 100)) - 18)
-		result_text = "DERROTA\n%s ha perdido el combate. Ha sufrido heridas." % fighter.name
+		fighter["health"] = maxi(1, int(fighter.get("health", 100)) - incoming_damage)
+		result_text = "DERROTA\n%s ha perdido el combate. Daño recibido: %d (defensa %d)." % [fighter.name, incoming_damage, defense_rating]
 	roster[selected_index] = fighter
 	_save_game()
 	_show_tab("arena")
