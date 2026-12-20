@@ -100,3 +100,10 @@ La inspección del paquete en la conversación previa registró 29 directorios o
 El paquete fue descrito como un dossier estructurado de investigación y preservación, no como un volcado completo del cliente. La evidencia disponible indica que no contenía los binarios originales del juego, sprites, música, efectos, animaciones ni un SWF cliente verificado. La mención de carpetas temáticas no implica que contuvieran assets.
 
 La sesión actual no tiene acceso a los bytes del ZIP para recalcular el hash global ni reextraerlo. El inventario Git se limita a los archivos que sí están versionados en el repositorio.
+
+
+## Corrección de procedencia: yo033.swf (20-12-2026)
+
+La atribución anterior de yo033.swf como teaser promocional de Spartacus no está respaldada. Se localizó la misma URL incrustada en un artículo de VidaExtra del 28 de enero de 2010 sobre Dead or Alive: Paradise, donde se identifica como reproductor Springboard para un vídeo de ese juego: https://www.vidaextra.com/deportes/dead-or-alive-paradise-tecmo-sigue-a-lo-suyo-ensenando-carne-y-vicio
+
+Por tanto, yo033.swf se reclasifica como reproductor genérico de vídeo no relacionado. No es cliente SWF ni evidencia de contenido promocional de Spartacus. El cliente original de Spartacus continúa sin localizarse.
