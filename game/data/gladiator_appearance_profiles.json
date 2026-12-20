@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "REFERENCE_SCHEMA_PENDING_VISUAL_ASSETS",
+  "historical_policy": "The 2011 Facebook game review states that gladiators have different looks but no cosmetic customization except weapons and armor. These are fixed gladiator appearance records, not a player-facing face/hair creator.",
+  "sources": [
+    {
+      "url": "https://zireael07.wordpress.com/2011/09/15/spartacus-the-game-on-facebook-review/",
+      "date": "2011-09-15",
+      "claim": "Different gladiator appearances; no cosmetic customization besides weapons and armor; Carthaginian, Thracian and Roman birthplaces."
+    },
+    {
+      "url": "https://www.gameyum.com/facebook-games/106888-clash-with-other-gladiators-spartacus-on-facebook/",
+      "claim": "Review says gladiators have different looks, no customization beyond equipment."
+    }
+  ],
+  "birthplace_profiles": [
+    {
+      "id": "origin_carthaginian",
+      "display_name": "Carthaginian",
+      "evidence": "explicitly named in 2011 review",
+      "confidence": "medium",
+      "face_profile_id": null,
+      "hair_profile_id": null,
+      "body_profile_id": null,
+      "visual_reference_status": "NEEDS_INDIVIDUAL_GLADIATOR_SCREENSHOTS"
+    },
+    {
+      "id": "origin_thracian",
+      "display_name": "Thracian",
+      "evidence": "explicitly named in 2011 review",
+      "confidence": "medium",
+      "face_profile_id": null,
+      "hair_profile_id": null,
+      "body_profile_id": null,
+      "visual_reference_status": "NEEDS_INDIVIDUAL_GLADIATOR_SCREENSHOTS"
+    },
+    {
+      "id": "origin_roman",
+      "display_name": "Roman",
+      "evidence": "explicitly named in 2011 review",
+      "confidence": "medium",
+      "face_profile_id": null,
+      "hair_profile_id": null,
+      "body_profile_id": null,
+      "visual_reference_status": "NEEDS_INDIVIDUAL_GLADIATOR_SCREENSHOTS"
+    }
+  ],
+  "appearance_components": {
+    "face_profiles": [],
+    "hairstyles": [],
+    "facial_hair_profiles": [],
+    "skin_tones": [],
+    "body_types": [],
+    "equipment_overlays": [
+      "helmet",
+      "armor",
+      "weapon",
+      "shield"
+    ]
+  },
+  "rules": [
+    "Do not infer face or hair designs from nationality stereotypes.",
+    "Do not claim a hairstyle is original until matched to an in-game screenshot or original asset.",
+    "A fixed preset may combine face, hairstyle, facial hair, body and origin after the visual evidence is catalogued.",
+    "A freely editable appearance creator is a non-original extension and must be labeled as such."
+  ]
+}
