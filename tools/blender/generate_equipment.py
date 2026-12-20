@@ -189,6 +189,7 @@ def export_asset(asset_id, build_fn, metadata):
     metadata["preview"]=os.path.relpath(bpy.context.scene.render.filepath, os.path.dirname(PREVIEW_OUT))
 
 items=[]
+builders=[]
 weapon_names=["gladius","sica","spatha"]
 tiers=["wood","copper","iron","bronze"]
 for kind in weapon_names:
@@ -197,7 +198,9 @@ for kind in weapon_names:
         meta={"id":asset_id,"type":"weapon","shape":kind,"material_tier":tier,
               "classification":"RECONSTRUCTED","source":"2011 player equipment catalogue; geometry is original procedural reconstruction",
               "historical_name":f"{tier.title()} {kind.title()}"}
-        export_asset(asset_id, lambda k=kind,t=tier: make_sword(k,t), meta)
+        builder = lambda k=kind,t=tier: make_sword(k,t)
+        export_asset(asset_id, builder, meta)
+        builders.append((asset_id, builder))
         items.append(meta)
 
 shield_variants=[
@@ -216,7 +219,9 @@ for asset_id,shape,tier,name in shield_variants:
     meta={"id":asset_id,"type":"shield","shape":shape,"material_tier":tier,
           "classification":"RECONSTRUCTED","source":"2011 player equipment catalogue; geometry is original procedural reconstruction",
           "historical_name":name}
-    export_asset(asset_id, lambda s=shape,t=tier: make_shield(s,t), meta)
+    builder = lambda s=shape,t=tier: make_shield(s,t)
+    export_asset(asset_id, builder, meta)
+    builders.append((asset_id, builder))
     items.append(meta)
 
 manifest={"schema_version":1,"engine":"Blender Python API","generator":"tools/blender/generate_equipment.py",
@@ -224,4 +229,15 @@ manifest={"schema_version":1,"engine":"Blender Python API","generator":"tools/bl
           "source_catalogue":"game/data/equipment_catalog_2011_02.json","assets":items}
 with open(os.path.join(OUT,"asset_manifest.json"),"w",encoding="utf-8") as f:
     json.dump(manifest,f,ensure_ascii=False,indent=2)
-print("Generated",len(items),"reconstructed equipment models and previews.")
+# Build an editable master .blend containing all reconstructed items in a grid.
+clear_scene()
+for index, (asset_id, builder) in enumerate(builders):
+    builder()
+    parts = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
+    root = bpy.data.objects.new(asset_id, None)
+    bpy.context.collection.objects.link(root)
+    for obj in parts:
+        obj.parent = root
+    root.location = ((index % 5) * 3.2, (index // 5) * 3.2, 0)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "spartacus_equipment_library.blend"))
+print("Generated",len(items),"reconstructed equipment models, previews and editable Blender master.")
