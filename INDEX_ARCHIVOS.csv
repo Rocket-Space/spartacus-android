@@ -1,0 +1,44 @@
+path,category,extension,mime_type,size_bytes,sha256,provenance_status
+.github/workflows/android-apk.yml,project_source,.yml,text/yaml,6530,,PROJECT_FILE
+PRESERVATION_SOURCE/00_DOCUMENTACION/README_PRINCIPAL.md,documentation_or_evidence,.md,text/markdown,1118,,PROJECT_FILE
+PRESERVATION_SOURCE/09_INVENTARIO/.gdignore,documentation_or_evidence,.gdignore,application/octet-stream,83,,PROJECT_FILE
+PRESERVATION_SOURCE/09_INVENTARIO/inventario_inicial.csv,documentation_or_evidence,.csv,text/csv,1602,,PROJECT_FILE
+README.md,project_file,.md,text/markdown,946,,PROJECT_FILE
+docs/ANDROID_BUILD.md,documentation_or_evidence,.md,text/markdown,544,,PROJECT_FILE
+docs/ANDROID_UPDATES.md,documentation_or_evidence,.md,text/markdown,2028,,PROJECT_FILE
+docs/ARCHIVO_VISUAL_GLADIADORES.md,documentation_or_evidence,.md,text/markdown,3081,,PROJECT_FILE
+docs/AUDITORIA_VISUAL.md,documentation_or_evidence,.md,text/markdown,,,"PROJECT_FILE — new"
+docs/ESTADO_DE_EVIDENCIA.md,documentation_or_evidence,.md,text/markdown,1280,,PROJECT_FILE
+docs/FASE0_AUDITORIA.md,documentation_or_evidence,.md,text/markdown,7262,,PROJECT_FILE
+docs/FASE0_AUDITORIA_ACTUALIZADA.md,documentation_or_evidence,.md,text/markdown,9270,,PROJECT_FILE
+docs/FASE1_EVIDENCIA_ARTE_Y_CAPTURAS.md,documentation_or_evidence,.md,text/markdown,5966,,PROJECT_FILE
+docs/FASE1_HALLAZGOS_ADICIONALES.md,documentation_or_evidence,.md,text/markdown,9077,,PROJECT_FILE
+docs/INVENTARIO_EQUIPO_Y_APARIENCIAS.md,documentation_or_evidence,.md,text/markdown,5281,,PROJECT_FILE
+docs/INVESTIGACION_MECANICAS.md,documentation_or_evidence,.md,text/markdown,6161,,PROJECT_FILE
+docs/PLAN_RECONSTRUCCION.md,documentation_or_evidence,.md,text/markdown,592,,PROJECT_FILE
+docs/REFERENCIAS_VISUALES.md,documentation_or_evidence,.md,text/markdown,7832,,PROJECT_FILE
+evidence/.gdignore,evidence,.gdignore,application/octet-stream,77,,PROJECT_FILE
+evidence/asset_registry.csv,evidence,.csv,text/csv,960,,PROJECT_FILE
+evidence/equipment_catalog_2011_02.csv,evidence,.csv,text/csv,2799,,PROJECT_FILE
+evidence/research_sources.csv,evidence,.csv,text/csv,10433,,PROJECT_FILE
+export_presets.cfg,project_file,.cfg,text/plain,737,,PROJECT_FILE
+game/data/arena_progression_2011.json,project_source,.json,application/json,3120,,PROJECT_FILE
+game/data/equipment_catalog_2011_02.json,project_source,.json,application/json,10534,,PROJECT_FILE
+game/data/gladiator_appearance_profiles.json,project_source,.json,application/json,9701,,PROJECT_FILE
+game/data/mechanics_status.json,project_source,.json,application/json,3172,,PROJECT_FILE
+game/data/reference_snapshots.json,project_source,.json,application/json,1608,,PROJECT_FILE
+game/scenes/appearance_archive.tscn,project_source,.tscn,application/octet-stream,305,,PROJECT_FILE
+game/scenes/main.tscn,project_source,.tscn,application/octet-stream,278,,PROJECT_FILE
+game/scripts/appearance_archive.gd,project_source,.gd,application/octet-stream,5985,,PROJECT_FILE
+game/scripts/main.gd,project_source,.gd,application/octet-stream,17511,,PROJECT_FILE
+project.godot,project_file,.godot,application/octet-stream,959,,PROJECT_FILE
+tools/generate_file_index.py,project_source,.py,text/x-python,,,"PROJECT_FILE — new"
+recursos/README.md,resource_other,.md,text/markdown,,,"RESOURCE_CATALOG — new"
+recursos/referencias/README.md,resource_other,.md,text/markdown,,,"RESOURCE_CATALOG — new"
+recursos/imagenes/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
+recursos/videos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
+recursos/audio/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
+recursos/texturas/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
+recursos/modelos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
+recursos/reconstruidos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
+recursos/placeholders/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
