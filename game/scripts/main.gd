@@ -1,454 +1,443 @@
 extends Control
 
-# Static, evidence-backed UI reconstruction of one published Ludus screenshot.
-# This is a visual reference build, not a playable simulation and not an original asset pack.
+# Reconstructed playable prototype. Numeric costs and combat balance are provisional,
+# not claims about the original Facebook game's hidden formulas.
 
-const SNAPSHOT_PATH := "res://game/data/reference_snapshots.json"
+const SAVE_PATH := "user://spartacus_save.cfg"
+const C_BG := Color("#100d0b")
+const C_PANEL := Color("#211914")
+const C_PANEL_ALT := Color("#30231a")
+const C_GOLD := Color("#d5ad69")
+const C_TEXT := Color("#f0e3ce")
+const C_MUTED := Color("#b2a18a")
+const C_RED := Color("#8d3428")
+const C_GREEN := Color("#637c43")
 
-const C_BG := Color("#17120f")
-const C_PANEL := Color("#2b2119")
-const C_PANEL_ALT := Color("#392b20")
-const C_GOLD := Color("#d2ad68")
-const C_TEXT := Color("#eadfc9")
-const C_MUTED := Color("#a99a82")
-const C_LOCK := Color("#514438")
-const C_GREEN := Color("#63834c")
+const PORTRAITS := {
+	"gannicus": "res://recursos/imagenes/gladiator_gannicus.svg",
+	"varro": "res://recursos/imagenes/gladiator_varro.svg",
+	"caburus": "res://recursos/imagenes/gladiator_caburus.svg"
+}
+const RECRUIT_POOL := [
+	{"id": "varro", "name": "Varro", "speed": 6, "brawn": 5, "vitality": 7},
+	{"id": "caburus", "name": "Caburus", "speed": 4, "brawn": 8, "vitality": 9},
+	{"id": "gannicus", "name": "Gannicus", "speed": 8, "brawn": 7, "vitality": 6}
+]
 
-var snapshot: Dictionary = {}
+var denarii := 100
+var influence := 10
+var energy := 5
+var max_energy := 5
+var roster: Array = []
+var selected_index := 0
+var active_tab := "ludus"
+var page: VBoxContainer
+var resource_labels := {}
 var status_label: Label
-var update_request: HTTPRequest
-var manual_update_check := false
-
-const RELEASES_API := "https://api.github.com/repos/Rocket-Space/spartacus-android/releases/latest"
 
 func _ready() -> void:
-    _load_snapshot()
-    _build_reference_screen()
-    update_request = HTTPRequest.new()
-    update_request.timeout = 12.0
-    add_child(update_request)
-    update_request.request_completed.connect(_on_update_check_completed)
-    call_deferred("_check_for_updates", false)
-
-func _load_snapshot() -> void:
-    if not FileAccess.file_exists(SNAPSHOT_PATH):
-        push_error("Reference snapshot missing: " + SNAPSHOT_PATH)
-        return
-    var file := FileAccess.open(SNAPSHOT_PATH, FileAccess.READ)
-    if file == null:
-        push_error("Cannot open reference snapshot.")
-        return
-    var parsed = JSON.parse_string(file.get_as_text())
-    if typeof(parsed) != TYPE_DICTIONARY:
-        push_error("Reference snapshot JSON is invalid.")
-        return
-    snapshot = parsed.get("gameyum_ludus_snapshot", {})
-
-func _build_reference_screen() -> void:
-    var background := ColorRect.new()
-    background.color = C_BG
-    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    add_child(background)
-
-    var outer := MarginContainer.new()
-    outer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    outer.add_theme_constant_override("margin_left", 18)
-    outer.add_theme_constant_override("margin_right", 18)
-    outer.add_theme_constant_override("margin_top", 14)
-    outer.add_theme_constant_override("margin_bottom", 14)
-    add_child(outer)
-
-    var root := VBoxContainer.new()
-    root.add_theme_constant_override("separation", 10)
-    outer.add_child(root)
-
-    root.add_child(_build_title_bar())
-    root.add_child(_build_resource_bar())
-
-    var body := HBoxContainer.new()
-    body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    body.add_theme_constant_override("separation", 10)
-    root.add_child(body)
-
-    body.add_child(_build_gladiator_panel())
-    body.add_child(_build_roster_panel())
-    body.add_child(_build_arena_panel())
-
-    root.add_child(_build_social_bar())
-
-    status_label = Label.new()
-    status_label.text = "RECONSTRUCCIÓN VISUAL ESTÁTICA · Sin lógica de partida ni recursos originales integrados"
-    status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    status_label.add_theme_font_size_override("font_size", 11)
-    status_label.add_theme_color_override("font_color", C_MUTED)
-    root.add_child(status_label)
-
-func _build_title_bar() -> Control:
-    var panel := _panel()
-    var row := HBoxContainer.new()
-    row.add_theme_constant_override("separation", 14)
-    panel.add_child(row)
-
-    var title := Label.new()
-    title.text = "SPARTACUS"
-    title.add_theme_font_size_override("font_size", 27)
-    title.add_theme_color_override("font_color", C_GOLD)
-    title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    row.add_child(title)
-
-    var subtitle := Label.new()
-    subtitle.text = "GODS OF THE ARENA"
-    subtitle.add_theme_font_size_override("font_size", 15)
-    subtitle.add_theme_color_override("font_color", C_TEXT)
-    subtitle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    row.add_child(subtitle)
-
-    var spacer := Control.new()
-    spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    row.add_child(spacer)
-
-    for label_text in ["SEND GIFTS", "PLAY", "INVITE"]:
-        var button := Button.new()
-        button.text = label_text
-        button.disabled = true
-        button.custom_minimum_size = Vector2(96, 38)
-        row.add_child(button)
-
-    var archive_button := Button.new()
-    archive_button.text = "VISUAL ARCHIVE"
-    archive_button.custom_minimum_size = Vector2(128, 38)
-    archive_button.pressed.connect(_open_appearance_archive)
-    row.add_child(archive_button)
-
-    var update_button := Button.new()
-    update_button.text = "CHECK UPDATES"
-    update_button.custom_minimum_size = Vector2(126, 38)
-    update_button.pressed.connect(func(): _check_for_updates(true))
-    row.add_child(update_button)
-
-    return panel
-
-func _open_appearance_archive() -> void:
-    get_tree().change_scene_to_file("res://game/scenes/appearance_archive.tscn")
-
-func _build_resource_bar() -> Control:
-    var panel := _panel(C_PANEL_ALT)
-    var row := HBoxContainer.new()
-    row.add_theme_constant_override("separation", 22)
-    panel.add_child(row)
-
-    var house := _resource_label(str(snapshot.get("house", "HOUSE —")))
-    house.add_theme_color_override("font_color", C_GOLD)
-    row.add_child(house)
-
-    row.add_child(_resource_label("XP  ·  LEVEL " + str(snapshot.get("level", "—"))))
-
-    var energy: Dictionary = snapshot.get("energy", {})
-    row.add_child(_resource_label("ENERGY  " + str(energy.get("current", "—")) + "/" + str(energy.get("maximum", "—"))))
-
-    row.add_child(_resource_label("DENARII  " + str(snapshot.get("denarii", "—"))))
-    row.add_child(_resource_label("INFLUENCE  " + str(snapshot.get("influence", "—"))))
-
-    return panel
-
-func _build_gladiator_panel() -> Control:
-    var panel := _panel()
-    panel.custom_minimum_size.x = 270
-    panel.size_flags_horizontal = Control.SIZE_FILL
-
-    var column := VBoxContainer.new()
-    column.add_theme_constant_override("separation", 8)
-    panel.add_child(column)
-
-    column.add_child(_section_title("YOUR GLADIATOR"))
-
-    var portrait := PanelContainer.new()
-    portrait.custom_minimum_size = Vector2(0, 168)
-    portrait.add_theme_stylebox_override("panel", _style(C_PANEL_ALT, C_GOLD))
-    column.add_child(portrait)
-
-    var portrait_label := Label.new()
-    portrait_label.text = "RETRATO ORIGINAL\nNO RECUPERADO"
-    portrait_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    portrait_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    portrait_label.add_theme_color_override("font_color", C_MUTED)
-    portrait_label.add_theme_font_size_override("font_size", 13)
-    portrait.add_child(portrait_label)
-
-    var gladiator: Dictionary = snapshot.get("gladiator", {})
-    column.add_child(_section_title(str(gladiator.get("name", "GLADIATOR"))))
-
-    var stats: Dictionary = gladiator.get("stats", {})
-    column.add_child(_stat_row("SPEED", stats.get("speed", "—")))
-    column.add_child(_stat_row("BRAWN", stats.get("brawn", "—")))
-    column.add_child(_stat_row("VITALITY", stats.get("vitality", "—")))
-
-    var actions := HBoxContainer.new()
-    actions.add_theme_constant_override("separation", 5)
-    column.add_child(actions)
-    for label_text in ["TRAIN", "EQUIP", "SELL"]:
-        var button := Button.new()
-        button.text = label_text
-        button.disabled = true
-        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        actions.add_child(button)
-
-    var note := Label.new()
-    note.text = "Acciones desactivadas: reglas y costes pendientes de validar."
-    note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    note.add_theme_font_size_override("font_size", 10)
-    note.add_theme_color_override("font_color", C_MUTED)
-    column.add_child(note)
-
-    return panel
-
-func _build_roster_panel() -> Control:
-    var panel := _panel()
-    panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
-    var column := VBoxContainer.new()
-    column.add_theme_constant_override("separation", 8)
-    panel.add_child(column)
-
-    column.add_child(_section_title("LUDUS"))
-
-    var hint := Label.new()
-    hint.text = "Roster y espacios de gladiadores"
-    hint.add_theme_color_override("font_color", C_MUTED)
-    column.add_child(hint)
-
-    var grid := GridContainer.new()
-    grid.columns = 3
-    grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    grid.add_theme_constant_override("h_separation", 8)
-    grid.add_theme_constant_override("v_separation", 8)
-    column.add_child(grid)
-
-    var slots: Array = snapshot.get("roster_slots", [])
-    for i in range(9):
-        var slot_data: Dictionary = slots[i] if i < slots.size() else {"state": "unknown"}
-        grid.add_child(_roster_slot(slot_data, i))
-
-    var recruit := Button.new()
-    recruit.text = "BUY GLADIATOR"
-    recruit.disabled = true
-    recruit.custom_minimum_size.y = 42
-    column.add_child(recruit)
-
-    var footnote := Label.new()
-    footnote.text = "Los espacios bloqueados se reproducen como referencia visual; desbloqueos y reclutamiento no están simulados."
-    footnote.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    footnote.add_theme_font_size_override("font_size", 10)
-    footnote.add_theme_color_override("font_color", C_MUTED)
-    column.add_child(footnote)
-
-    return panel
-
-func _build_arena_panel() -> Control:
-    var panel := _panel()
-    panel.custom_minimum_size.x = 220
-
-    var column := VBoxContainer.new()
-    column.add_theme_constant_override("separation", 10)
-    panel.add_child(column)
-
-    column.add_child(_section_title("ARENAS"))
-
-    var arena_placeholder := PanelContainer.new()
-    arena_placeholder.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    arena_placeholder.add_theme_stylebox_override("panel", _style(C_PANEL_ALT, C_LOCK))
-    column.add_child(arena_placeholder)
-
-    var arena_text := Label.new()
-    arena_text.text = "ACCESO A\nARENAS\n\nReferencia visual;\nprogresión pendiente."
-    arena_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    arena_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    arena_text.add_theme_color_override("font_color", C_MUTED)
-    arena_placeholder.add_child(arena_text)
-
-    var news := Button.new()
-    news.text = "LUDUS NEWS"
-    news.disabled = true
-    news.custom_minimum_size.y = 42
-    column.add_child(news)
-
-    return panel
-
-func _build_social_bar() -> Control:
-    var panel := _panel(C_PANEL_ALT)
-    var row := HBoxContainer.new()
-    row.add_theme_constant_override("separation", 10)
-    panel.add_child(row)
-
-    var gifts := Button.new()
-    gifts.text = "SEND GIFTS"
-    gifts.disabled = true
-    row.add_child(gifts)
-
-    var allies := Button.new()
-    allies.text = "ADD ALLIES\nTO INCREASE MAX ENERGY"
-    allies.disabled = true
-    allies.custom_minimum_size.x = 190
-    row.add_child(allies)
-
-    var spacer := Control.new()
-    spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    row.add_child(spacer)
-
-    for i in range(5):
-        var friend := PanelContainer.new()
-        friend.custom_minimum_size = Vector2(56, 48)
-        friend.add_theme_stylebox_override("panel", _style(C_PANEL, C_LOCK))
-        var friend_label := Label.new()
-        friend_label.text = "ALLY"
-        friend_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        friend_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-        friend_label.add_theme_font_size_override("font_size", 9)
-        friend_label.add_theme_color_override("font_color", C_MUTED)
-        friend.add_child(friend_label)
-        row.add_child(friend)
-
-    return panel
-
-func _roster_slot(data: Dictionary, index: int) -> Control:
-    var panel := PanelContainer.new()
-    panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    panel.custom_minimum_size = Vector2(92, 82)
-
-    var state := str(data.get("state", "unknown"))
-    var border := C_GOLD if state == "selected" else C_LOCK
-    panel.add_theme_stylebox_override("panel", _style(C_PANEL_ALT if state == "selected" else C_LOCK, border))
-
-    var label := Label.new()
-    if state == "selected":
-        label.text = str(data.get("label", "SELECTED"))
-        label.add_theme_color_override("font_color", C_TEXT)
-    elif state == "buy":
-        label.text = "BUY\nGLADIATOR"
-        label.add_theme_color_override("font_color", C_GOLD)
-    elif state == "locked":
-        label.text = "LOCKED"
-        label.add_theme_color_override("font_color", C_MUTED)
-    else:
-        label.text = "—"
-        label.add_theme_color_override("font_color", C_MUTED)
-    label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    label.add_theme_font_size_override("font_size", 12)
-    panel.add_child(label)
-    return panel
-
-func _stat_row(label_text: String, value: Variant) -> Control:
-    var row := HBoxContainer.new()
-    var name_label := Label.new()
-    name_label.text = label_text
-    name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    name_label.add_theme_color_override("font_color", C_MUTED)
-    row.add_child(name_label)
-
-    var value_label := Label.new()
-    value_label.text = str(value)
-    value_label.add_theme_color_override("font_color", C_TEXT)
-    row.add_child(value_label)
-    return row
-
-func _section_title(value: String) -> Label:
-    var label := Label.new()
-    label.text = value
-    label.add_theme_font_size_override("font_size", 17)
-    label.add_theme_color_override("font_color", C_GOLD)
-    return label
-
-func _resource_label(value: String) -> Label:
-    var label := Label.new()
-    label.text = value
-    label.add_theme_font_size_override("font_size", 13)
-    label.add_theme_color_override("font_color", C_TEXT)
-    label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    return label
-
-func _panel(background: Color = C_PANEL) -> PanelContainer:
-    var panel := PanelContainer.new()
-    panel.add_theme_stylebox_override("panel", _style(background, C_LOCK))
-    return panel
-
-func _style(background: Color, border: Color) -> StyleBoxFlat:
-    var style := StyleBoxFlat.new()
-    style.bg_color = background
-    style.border_color = border
-    style.set_border_width_all(1)
-    style.set_corner_radius_all(3)
-    style.content_margin_left = 10
-    style.content_margin_right = 10
-    style.content_margin_top = 8
-    style.content_margin_bottom = 8
-    return style
-
-func _check_for_updates(manual: bool = true) -> void:
-    if update_request == null:
-        return
-    if update_request.get_http_client_status() != HTTPClient.STATUS_DISCONNECTED:
-        if manual:
-            _show_update_message("La comprobación anterior todavía está en curso.")
-        return
-    manual_update_check = manual
-    var headers := ["Accept: application/vnd.github+json", "X-GitHub-Api-Version: 2022-11-28", "User-Agent: Spartacus-Android-Updater"]
-    var error := update_request.request(RELEASES_API, headers)
-    if error != OK and manual:
-        _show_update_message("No se pudo iniciar la comprobación. Revisa tu conexión.")
-
-func _on_update_check_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
-    if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
-        if manual_update_check:
-            _show_update_message("No se pudo consultar GitHub (HTTP " + str(response_code) + "). Inténtalo más tarde.")
-        return
-    var parsed = JSON.parse_string(body.get_string_from_utf8())
-    if typeof(parsed) != TYPE_DICTIONARY:
-        if manual_update_check:
-            _show_update_message("GitHub devolvió información de versión no válida.")
-        return
-    var latest_tag := str(parsed.get("tag_name", "")).trim_prefix("v")
-    var current_version := str(ProjectSettings.get_setting("application/config/version", "0.1.0"))
-    if latest_tag.is_empty():
-        if manual_update_check:
-            _show_update_message("Todavía no hay una versión pública disponible.")
-        return
-    if _compare_versions(latest_tag, current_version) <= 0:
-        if manual_update_check:
-            _show_update_message("Ya tienes la versión más reciente: " + current_version + ".")
-        return
-    var download_url := str(parsed.get("html_url", ""))
-    for asset in parsed.get("assets", []):
-        if str(asset.get("name", "")).ends_with(".apk"):
-            download_url = str(asset.get("browser_download_url", download_url))
-            break
-    _show_update_available(current_version, latest_tag, download_url)
-
-func _compare_versions(left: String, right: String) -> int:
-    var a := left.split(".")
-    var b := right.split(".")
-    for i in range(maxi(a.size(), b.size())):
-        var av := int(a[i]) if i < a.size() else 0
-        var bv := int(b[i]) if i < b.size() else 0
-        if av > bv:
-            return 1
-        if av < bv:
-            return -1
-    return 0
-
-func _show_update_available(current_version: String, latest_version: String, download_url: String) -> void:
-    var dialog := ConfirmationDialog.new()
-    dialog.title = "Actualización disponible"
-    dialog.dialog_text = "Versión instalada: " + current_version + "\nNueva versión: " + latest_version + "\n\nSe abrirá el enlace de descarga del APK. Android solicitará confirmar la instalación; no desinstales la versión actual."
-    dialog.ok_button_text = "DESCARGAR"
-    dialog.confirmed.connect(func(): OS.shell_open(download_url))
-    add_child(dialog)
-    dialog.popup_centered()
-
-func _show_update_message(message: String) -> void:
-    var dialog := AcceptDialog.new()
-    dialog.title = "Actualizaciones"
-    dialog.dialog_text = message
-    add_child(dialog)
-    dialog.popup_centered()
+	_load_game()
+	_build_shell()
+	_show_tab("ludus")
+
+func _load_game() -> void:
+	var config := ConfigFile.new()
+	if config.load(SAVE_PATH) == OK:
+		denarii = int(config.get_value("game", "denarii", 100))
+		influence = int(config.get_value("game", "influence", 10))
+		energy = int(config.get_value("game", "energy", 5))
+		max_energy = int(config.get_value("game", "max_energy", 5))
+		roster = config.get_value("game", "roster", [])
+		selected_index = int(config.get_value("game", "selected_index", 0))
+	if roster.is_empty():
+		roster = [{
+			"id": "gannicus", "name": "Gannicus",
+			"speed": 5, "brawn": 6, "vitality": 10,
+			"health": 100, "wins": 0, "losses": 0
+		}]
+		_save_game()
+	selected_index = clampi(selected_index, 0, roster.size() - 1)
+	energy = clampi(energy, 0, max_energy)
+
+func _save_game() -> void:
+	var config := ConfigFile.new()
+	config.set_value("game", "denarii", denarii)
+	config.set_value("game", "influence", influence)
+	config.set_value("game", "energy", energy)
+	config.set_value("game", "max_energy", max_energy)
+	config.set_value("game", "roster", roster)
+	config.set_value("game", "selected_index", selected_index)
+	var error := config.save(SAVE_PATH)
+	if error != OK:
+		push_error("Could not save game: " + str(error))
+
+func _build_shell() -> void:
+	var bg := ColorRect.new()
+	bg.color = C_BG
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+
+	var margin := MarginContainer.new()
+	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	margin.add_theme_constant_override("margin_left", 14)
+	margin.add_theme_constant_override("margin_right", 14)
+	margin.add_theme_constant_override("margin_top", 14)
+	margin.add_theme_constant_override("margin_bottom", 24)
+	scroll.add_child(margin)
+
+	var shell := VBoxContainer.new()
+	shell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shell.add_theme_constant_override("separation", 12)
+	margin.add_child(shell)
+
+	var title := Label.new()
+	title.text = "SPARTACUS"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 30)
+	title.add_theme_color_override("font_color", C_GOLD)
+	shell.add_child(title)
+
+	var subtitle := Label.new()
+	subtitle.text = "GODS OF THE ARENA"
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.add_theme_font_size_override("font_size", 12)
+	subtitle.add_theme_color_override("font_color", C_TEXT)
+	shell.add_child(subtitle)
+
+	var resources := _panel()
+	var resource_grid := GridContainer.new()
+	resource_grid.columns = 2
+	resource_grid.add_theme_constant_override("h_separation", 12)
+	resource_grid.add_theme_constant_override("v_separation", 5)
+	resources.add_child(resource_grid)
+	for key in ["denarii", "energy", "influence", "gladiators"]:
+		var label := Label.new()
+		label.add_theme_font_size_override("font_size", 14)
+		label.add_theme_color_override("font_color", C_TEXT)
+		resource_labels[key] = label
+		resource_grid.add_child(label)
+	shell.add_child(resources)
+
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 6)
+	shell.add_child(tabs)
+	for item in [{"id":"ludus","text":"LUDUS"},{"id":"roster","text":"GLADIADORES"},{"id":"arena","text":"ARENA"}]:
+		var tab := Button.new()
+		tab.text = item.text
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tab.custom_minimum_size.y = 44
+		tab.pressed.connect(_show_tab.bind(item.id))
+		tabs.add_child(tab)
+
+	page = VBoxContainer.new()
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.add_theme_constant_override("separation", 12)
+	shell.add_child(page)
+
+	status_label = Label.new()
+	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status_label.add_theme_color_override("font_color", C_MUTED)
+	status_label.add_theme_font_size_override("font_size", 11)
+	shell.add_child(status_label)
+	_refresh_resources()
+
+func _show_tab(tab_id: String) -> void:
+	active_tab = tab_id
+	for child in page.get_children():
+		page.remove_child(child)
+		child.queue_free()
+	match active_tab:
+		"ludus":
+			_build_ludus()
+		"roster":
+			_build_roster()
+		"arena":
+			_build_arena()
+	_refresh_resources()
+
+func _build_ludus() -> void:
+	var fighter: Dictionary = roster[selected_index]
+	var portrait_panel := _panel()
+	var portrait := TextureRect.new()
+	portrait.custom_minimum_size = Vector2(0, 340)
+	portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var path := str(PORTRAITS.get(str(fighter.get("id", "gannicus")), PORTRAITS["gannicus"]))
+	portrait.texture = load(path)
+	portrait_panel.add_child(portrait)
+	page.add_child(portrait_panel)
+
+	var name_label := _heading(str(fighter.get("name", "GLADIATOR")).to_upper())
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	page.add_child(name_label)
+
+	var health := int(fighter.get("health", 100))
+	var health_label := Label.new()
+	health_label.text = "SALUD  %d / 100     VICTORIAS  %d" % [health, int(fighter.get("wins", 0))]
+	health_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	health_label.add_theme_color_override("font_color", C_TEXT)
+	page.add_child(health_label)
+
+	var stats_panel := _panel()
+	var stats := VBoxContainer.new()
+	stats.add_theme_constant_override("separation", 8)
+	stats_panel.add_child(stats)
+	for stat in ["speed", "brawn", "vitality"]:
+		var row := HBoxContainer.new()
+		var label := Label.new()
+		label.text = {"speed":"VELOCIDAD","brawn":"FUERZA","vitality":"VITALIDAD"}[stat]
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.add_theme_color_override("font_color", C_MUTED)
+		row.add_child(label)
+		var value := Label.new()
+		value.text = str(fighter.get(stat, 1))
+		value.add_theme_color_override("font_color", C_GOLD)
+		row.add_child(value)
+		stats.add_child(row)
+	stats_panel.add_child(stats)
+	page.add_child(stats_panel)
+
+	page.add_child(_heading("ENTRENAMIENTO"))
+	var training := GridContainer.new()
+	training.columns = 3
+	training.add_theme_constant_override("h_separation", 6)
+	page.add_child(training)
+	for stat in ["speed", "brawn", "vitality"]:
+		var button := Button.new()
+		button.text = {"speed":"VELOCIDAD\n+1 · 5 D","brawn":"FUERZA\n+1 · 5 D","vitality":"VITALIDAD\n+1 · 5 D"}[stat]
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.y = 58
+		button.pressed.connect(_train.bind(stat))
+		training.add_child(button)
+
+	var arena_button := Button.new()
+	arena_button.text = "ENTRAR EN LA ARENA"
+	arena_button.custom_minimum_size.y = 52
+	arena_button.add_theme_color_override("font_color", C_GOLD)
+	arena_button.pressed.connect(_show_tab.bind("arena"))
+	page.add_child(arena_button)
+
+func _build_roster() -> void:
+	page.add_child(_heading("TU ESCUELA DE GLADIADORES"))
+	var hint := Label.new()
+	hint.text = "Selecciona un luchador para ver sus atributos y entrenarlo."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.add_theme_color_override("font_color", C_MUTED)
+	page.add_child(hint)
+	for i in range(roster.size()):
+		var fighter: Dictionary = roster[i]
+		var card := _panel()
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		card.add_child(row)
+		var portrait := TextureRect.new()
+		portrait.custom_minimum_size = Vector2(86, 116)
+		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		portrait.texture = load(str(PORTRAITS.get(str(fighter.get("id", "gannicus")), PORTRAITS["gannicus"])))
+		row.add_child(portrait)
+		var info := VBoxContainer.new()
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(info)
+		var name := _heading(str(fighter.get("name", "GLADIATOR")))
+		info.add_child(name)
+		var details := Label.new()
+		details.text = "VEL %d  ·  FUE %d  ·  VIT %d\nSalud %d/100\nVictorias %d" % [
+			int(fighter.get("speed", 1)), int(fighter.get("brawn", 1)),
+			int(fighter.get("vitality", 1)), int(fighter.get("health", 100)),
+			int(fighter.get("wins", 0))]
+		details.add_theme_color_override("font_color", C_TEXT)
+		info.add_child(details)
+		var select := Button.new()
+		select.text = "EN USO" if i == selected_index else "SELECCIONAR"
+		select.disabled = i == selected_index
+		select.pressed.connect(_select_gladiator.bind(i))
+		info.add_child(select)
+		page.add_child(card)
+
+	page.add_child(_heading("RECLUTAMIENTO"))
+	var recruit_hint := Label.new()
+	recruit_hint.text = "Coste provisional: 30 denarios. Máximo de plantilla: 9."
+	recruit_hint.add_theme_color_override("font_color", C_MUTED)
+	page.add_child(recruit_hint)
+	var recruit := Button.new()
+	recruit.text = "RECLUTAR GLADIADOR · 30 D"
+	recruit.custom_minimum_size.y = 50
+	recruit.disabled = roster.size() >= 9 or denarii < 30
+	recruit.pressed.connect(_recruit)
+	page.add_child(recruit)
+	if roster.size() > 1:
+		var sell := Button.new()
+		sell.text = "VENDER GLADIADOR SELECCIONADO · +10 D"
+		sell.pressed.connect(_sell_selected)
+		page.add_child(sell)
+
+func _build_arena() -> void:
+	page.add_child(_heading("ARENA DE ENTRENAMIENTO"))
+	var fighter: Dictionary = roster[selected_index]
+	var intro := Label.new()
+	intro.text = "Tu combatiente: %s\nEnergía disponible: %d/%d\nEl combate se resuelve automáticamente. Los valores de rival y recompensas son provisionales." % [
+		str(fighter.get("name", "Gladiador")), energy, max_energy]
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.add_theme_color_override("font_color", C_TEXT)
+	page.add_child(intro)
+
+	var opponent_panel := _panel()
+	var opponent := TextureRect.new()
+	opponent.custom_minimum_size = Vector2(0, 270)
+	opponent.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	opponent.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	opponent.texture = load(PORTRAITS["caburus"] if str(fighter.get("id")) != "caburus" else PORTRAITS["varro"])
+	opponent_panel.add_child(opponent)
+	page.add_child(opponent_panel)
+
+	var fight := Button.new()
+	fight.text = "COMBATIR · 1 ENERGÍA"
+	fight.custom_minimum_size.y = 56
+	fight.add_theme_color_override("font_color", C_GOLD)
+	fight.disabled = energy < 1
+	fight.pressed.connect(_fight)
+	page.add_child(fight)
+
+	var recovery := Button.new()
+	recovery.text = "RECUPERAR 20 DE SALUD · 8 D"
+	recovery.custom_minimum_size.y = 48
+	recovery.disabled = int(fighter.get("health", 100)) >= 100 or denarii < 8
+	recovery.pressed.connect(_recover)
+	page.add_child(recovery)
+
+	var rules := Label.new()
+	rules.text = "La lucha es automática, como describen las guías históricas. La interacción de público, heridas permanentes, equipo y progresión histórica siguen pendientes de evidencia y desarrollo."
+	rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rules.add_theme_color_override("font_color", C_MUTED)
+	page.add_child(rules)
+
+func _train(stat: String) -> void:
+	if denarii < 5:
+		_set_status("No tienes suficientes denarios para entrenar.")
+		return
+	var fighter: Dictionary = roster[selected_index]
+	fighter[stat] = int(fighter.get(stat, 1)) + 1
+	roster[selected_index] = fighter
+	denarii -= 5
+	_save_game()
+	_set_status("Entrenamiento completado: %s +1." % stat)
+	_show_tab("ludus")
+
+func _select_gladiator(index: int) -> void:
+	selected_index = index
+	_save_game()
+	_show_tab("ludus")
+
+func _recruit() -> void:
+	if roster.size() >= 9 or denarii < 30:
+		_set_status("No puedes reclutar ahora.")
+		return
+	var used_ids: Array[String] = []
+	for fighter in roster:
+		used_ids.append(str(fighter.get("id", "")))
+	var candidates: Array = []
+	for candidate in RECRUIT_POOL:
+		if not used_ids.has(str(candidate.id)):
+			candidates.append(candidate)
+	if candidates.is_empty():
+		_set_status("No quedan perfiles de recluta disponibles en esta versión.")
+		return
+	var candidate: Dictionary = candidates[randi() % candidates.size()].duplicate(true)
+	candidate["health"] = 100
+	candidate["wins"] = 0
+	candidate["losses"] = 0
+	roster.append(candidate)
+	denarii -= 30
+	_save_game()
+	_set_status("%s se ha unido a tu Ludus." % candidate.name)
+	_show_tab("roster")
+
+func _sell_selected() -> void:
+	if roster.size() <= 1:
+		_set_status("Debes conservar al menos un gladiador.")
+		return
+	var sold_name := str(roster[selected_index].get("name", "Gladiador"))
+	roster.remove_at(selected_index)
+	selected_index = clampi(selected_index, 0, roster.size() - 1)
+	denarii += 10
+	_save_game()
+	_set_status("%s ha sido vendido. Has recibido 10 denarios." % sold_name)
+	_show_tab("roster")
+
+func _fight() -> void:
+	if energy < 1:
+		_set_status("No tienes energía suficiente.")
+		return
+	energy -= 1
+	var fighter: Dictionary = roster[selected_index]
+	var own_power := float(fighter.get("speed", 1)) + float(fighter.get("brawn", 1)) * 2.0 + float(fighter.get("vitality", 1)) * 0.55 + randf_range(-4.0, 4.0)
+	var enemy_power := randf_range(19.0, 29.0)
+	var won := own_power >= enemy_power
+	var result_text := ""
+	if won:
+		fighter["wins"] = int(fighter.get("wins", 0)) + 1
+		denarii += 12
+		influence += 2
+		fighter["health"] = maxi(1, int(fighter.get("health", 100)) - 5)
+		result_text = "VICTORIA\n%s ha vencido. Recompensa: 12 denarios y 2 de influencia." % fighter.name
+	else:
+		fighter["losses"] = int(fighter.get("losses", 0)) + 1
+		fighter["health"] = maxi(1, int(fighter.get("health", 100)) - 18)
+		result_text = "DERROTA\n%s ha perdido el combate. Ha sufrido heridas." % fighter.name
+	roster[selected_index] = fighter
+	_save_game()
+	_show_tab("arena")
+	_set_status(result_text.replace("\n", " · "))
+
+func _recover() -> void:
+	var fighter: Dictionary = roster[selected_index]
+	if denarii < 8 or int(fighter.get("health", 100)) >= 100:
+		return
+	denarii -= 8
+	fighter["health"] = mini(100, int(fighter.get("health", 100)) + 20)
+	roster[selected_index] = fighter
+	_save_game()
+	_show_tab("arena")
+	_set_status("El gladiador ha recuperado 20 puntos de salud.")
+
+func _refresh_resources() -> void:
+	if resource_labels.is_empty():
+		return
+	resource_labels["denarii"].text = "DENARIOS  %d" % denarii
+	resource_labels["energy"].text = "ENERGÍA  %d/%d" % [energy, max_energy]
+	resource_labels["influence"].text = "INFLUENCIA  %d" % influence
+	resource_labels["gladiators"].text = "GLADIADORES  %d/9" % roster.size()
+
+func _set_status(message: String) -> void:
+	if status_label:
+		status_label.text = message
+	_refresh_resources()
+
+func _heading(value: String) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.add_theme_font_size_override("font_size", 17)
+	label.add_theme_color_override("font_color", C_GOLD)
+	return label
+
+func _panel() -> PanelContainer:
+	var panel := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = C_PANEL
+	style.border_color = Color("#5a4430")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(5)
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	style.content_margin_top = 10
+	style.content_margin_bottom = 10
+	panel.add_theme_stylebox_override("panel", style)
+	return panel
