@@ -1,0 +1,18 @@
+{
+  "title": "Spartacus: Gods of the Arena",
+  "platform": "Android",
+  "fidelity_target": "exact",
+  "status": "prototype_only",
+  "source_limit": "The preservation archive contains no verified original client or game assets.",
+  "documented_mechanics": [
+    {"id":"ludus_management","status":"general_reference","details":"Administración del Ludus y rol de Lanista"},
+    {"id":"recruitment","status":"general_reference","details":"Reclutamiento con Denarii"},
+    {"id":"training","status":"general_reference","details":"Atributos Speed, Brawn y Vitality"},
+    {"id":"energy_influence","status":"general_reference","details":"Energía e influencia como recursos"},
+    {"id":"equipment","status":"general_reference","details":"Equipamiento y mejoras"},
+    {"id":"arena_combat","status":"general_reference","details":"Combates observados e interacción con el público"},
+    {"id":"social_allies","status":"general_reference","details":"Visitas, entrenamiento y regalos"},
+    {"id":"progression","status":"general_reference","details":"Recompensas y desbloqueo de arenas"}
+  ],
+  "unverified": ["valores exactos","pantallas","navegación","fórmulas de combate","animaciones","sprites","música","efectos","voces","economía detallada"]
+}
