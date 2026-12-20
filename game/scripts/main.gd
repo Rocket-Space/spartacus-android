@@ -28,6 +28,8 @@ var denarii := 100
 var influence := 10
 var energy := 5
 var max_energy := 5
+var last_energy_regen_at := 0
+var energy_timer: Timer
 var roster: Array = []
 var selected_index := 0
 var active_tab := "ludus"
@@ -38,6 +40,11 @@ var status_label: Label
 func _ready() -> void:
 	_load_game()
 	_build_shell()
+	energy_timer = Timer.new()
+	energy_timer.wait_time = 30.0
+	energy_timer.timeout.connect(_on_energy_tick)
+	add_child(energy_timer)
+	energy_timer.start()
 	_show_tab("ludus")
 
 func _load_game() -> void:
@@ -47,6 +54,7 @@ func _load_game() -> void:
 		influence = int(config.get_value("game", "influence", 10))
 		energy = int(config.get_value("game", "energy", 5))
 		max_energy = int(config.get_value("game", "max_energy", 5))
+		last_energy_regen_at = int(config.get_value("game", "last_energy_regen_at", Time.get_unix_time_from_system()))
 		roster = config.get_value("game", "roster", [])
 		selected_index = int(config.get_value("game", "selected_index", 0))
 	if roster.is_empty():
@@ -58,6 +66,7 @@ func _load_game() -> void:
 		_save_game()
 	selected_index = clampi(selected_index, 0, roster.size() - 1)
 	energy = clampi(energy, 0, max_energy)
+	_regenerate_energy()
 
 func _save_game() -> void:
 	var config := ConfigFile.new()
@@ -65,11 +74,36 @@ func _save_game() -> void:
 	config.set_value("game", "influence", influence)
 	config.set_value("game", "energy", energy)
 	config.set_value("game", "max_energy", max_energy)
+	config.set_value("game", "last_energy_regen_at", last_energy_regen_at)
 	config.set_value("game", "roster", roster)
 	config.set_value("game", "selected_index", selected_index)
 	var error := config.save(SAVE_PATH)
 	if error != OK:
 		push_error("Could not save game: " + str(error))
+
+func _regenerate_energy() -> void:
+	var now := int(Time.get_unix_time_from_system())
+	if last_energy_regen_at <= 0:
+		last_energy_regen_at = now
+	if energy >= max_energy:
+		last_energy_regen_at = now
+		return
+	var elapsed := maxi(0, now - last_energy_regen_at)
+	var recovered := int(elapsed / 300)
+	if recovered > 0:
+		energy = mini(max_energy, energy + recovered)
+		last_energy_regen_at += recovered * 300
+		if energy >= max_energy:
+			last_energy_regen_at = now
+
+func _on_energy_tick() -> void:
+	var previous := energy
+	_regenerate_energy()
+	if energy != previous:
+		_save_game()
+		_refresh_resources()
+		if active_tab == "arena":
+			_show_tab("arena")
 
 func _build_shell() -> void:
 	var bg := ColorRect.new()
@@ -340,16 +374,7 @@ func _recruit() -> void:
 	if roster.size() >= 9 or denarii < 30:
 		_set_status("No puedes reclutar ahora.")
 		return
-	var used_ids: Array[String] = []
-	for fighter in roster:
-		used_ids.append(str(fighter.get("id", "")))
-	var candidates: Array = []
-	for candidate in RECRUIT_POOL:
-		if not used_ids.has(str(candidate.id)):
-			candidates.append(candidate)
-	if candidates.is_empty():
-		_set_status("No quedan perfiles de recluta disponibles en esta versión.")
-		return
+	var candidates: Array = RECRUIT_POOL.duplicate(true)
 	var candidate: Dictionary = candidates[randi() % candidates.size()].duplicate(true)
 	candidate["health"] = 100
 	candidate["wins"] = 0
@@ -373,6 +398,7 @@ func _sell_selected() -> void:
 	_show_tab("roster")
 
 func _fight() -> void:
+	_regenerate_energy()
 	if energy < 1:
 		_set_status("No tienes energía suficiente.")
 		return
