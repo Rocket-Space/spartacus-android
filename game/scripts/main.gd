@@ -36,6 +36,11 @@ var active_tab := "ludus"
 var page: VBoxContainer
 var resource_labels := {}
 var status_label: Label
+var equipment_catalog: Dictionary = {}
+var equipment_owned: Dictionary = {}
+var equipped_weapon_id := ""
+var selected_weapon: Dictionary = {}
+var preview_model: Node3D
 
 func _ready() -> void:
 	_load_game()
@@ -57,6 +62,8 @@ func _load_game() -> void:
 		last_energy_regen_at = int(config.get_value("game", "last_energy_regen_at", Time.get_unix_time_from_system()))
 		roster = config.get_value("game", "roster", [])
 		selected_index = int(config.get_value("game", "selected_index", 0))
+		equipment_owned = config.get_value("game", "equipment_owned", {})
+		equipped_weapon_id = str(config.get_value("game", "equipped_weapon_id", ""))
 	if roster.is_empty():
 		roster = [{
 			"id": "gannicus", "name": "Gannicus",
@@ -77,6 +84,8 @@ func _save_game() -> void:
 	config.set_value("game", "last_energy_regen_at", last_energy_regen_at)
 	config.set_value("game", "roster", roster)
 	config.set_value("game", "selected_index", selected_index)
+	config.set_value("game", "equipment_owned", equipment_owned)
+	config.set_value("game", "equipped_weapon_id", equipped_weapon_id)
 	var error := config.save(SAVE_PATH)
 	if error != OK:
 		push_error("Could not save game: " + str(error))
@@ -160,7 +169,7 @@ func _build_shell() -> void:
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 6)
 	shell.add_child(tabs)
-	for item in [{"id":"ludus","text":"LUDUS"},{"id":"roster","text":"GLADIADORES"},{"id":"arena","text":"ARENA"}]:
+	for item in [{"id":"ludus","text":"LUDUS"},{"id":"roster","text":"GLADIADORES"},{"id":"arena","text":"ARENA"},{"id":"arsenal","text":"ARSENAL"}]:
 		var tab := Button.new()
 		tab.text = item.text
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -193,6 +202,8 @@ func _show_tab(tab_id: String) -> void:
 			_build_roster()
 		"arena":
 			_build_arena()
+		"arsenal":
+			_build_arsenal()
 	_refresh_resources()
 
 func _build_ludus() -> void:
@@ -353,6 +364,156 @@ func _build_arena() -> void:
 	rules.add_theme_color_override("font_color", C_MUTED)
 	page.add_child(rules)
 
+
+func _load_equipment_catalog() -> void:
+	if not equipment_catalog.is_empty():
+		return
+	var file := FileAccess.open("res://game/data/equipment_catalog_2011_02.json", FileAccess.READ)
+	if file == null:
+		push_error("Historical equipment catalogue could not be opened.")
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if parsed is Dictionary:
+		equipment_catalog = parsed
+
+func _build_arsenal() -> void:
+	_load_equipment_catalog()
+	page.add_child(_heading("ARSENAL · EQUIPAMIENTO"))
+	var disclaimer := Label.new()
+	disclaimer.text = "Catálogo documentado en una guía de febrero de 2011. Los modelos 3D y sus texturas son reconstrucciones Blender, no archivos originales recuperados."
+	disclaimer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	disclaimer.add_theme_color_override("font_color", C_MUTED)
+	page.add_child(disclaimer)
+
+	var weapons: Array = equipment_catalog.get("categories", {}).get("weapons", [])
+	if weapons.is_empty():
+		page.add_child(_heading("CATÁLOGO NO DISPONIBLE"))
+		return
+	var current := weapons[0]
+	for item in weapons:
+		if str(item.get("id", "")) == equipped_weapon_id:
+			current = item
+			break
+	selected_weapon = current
+
+	var preview_panel := _panel()
+	var viewport_container := SubViewportContainer.new()
+	viewport_container.custom_minimum_size = Vector2(0, 260)
+	viewport_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	viewport_container.stretch = true
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(512, 512)
+	viewport.transparent_bg = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	viewport_container.add_child(viewport)
+	preview_panel.add_child(viewport_container)
+	page.add_child(preview_panel)
+
+	var world := Node3D.new()
+	viewport.add_child(world)
+	var camera := Camera3D.new()
+	camera.position = Vector3(3.0, -5.5, 2.2)
+	camera.look_at(Vector3(0, 0, 0.65), Vector3.UP)
+	camera.current = true
+	world.add_child(camera)
+	var light := DirectionalLight3D.new()
+	light.rotation_degrees = Vector3(-35, -25, 0)
+	light.light_energy = 2.0
+	world.add_child(light)
+	var fill := OmniLight3D.new()
+	fill.position = Vector3(-2, -2, 1)
+	fill.light_energy = 0.8
+	world.add_child(fill)
+
+	var model_path := "res://recursos/modelos/reconstruidos/weapon_%s_%s.glb" % [
+		str(current.get("id", "weapon_wood_gladius")).trim_prefix("weapon_").get_slice("_", 0),
+		str(current.get("id", "weapon_wood_gladius")).trim_prefix("weapon_").get_slice("_", 1)]
+	if ResourceLoader.exists(model_path):
+		var packed := load(model_path) as PackedScene
+		if packed:
+			preview_model = packed.instantiate() as Node3D
+			if preview_model:
+				world.add_child(preview_model)
+	else:
+		var fallback := Label.new()
+		fallback.text = "MODELO 3D PENDIENTE DE GENERACIÓN EN CI"
+		fallback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		fallback.add_theme_color_override("font_color", C_GOLD)
+		page.add_child(fallback)
+
+	var item_name := _heading(str(current.get("name", "Arma")))
+	item_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	page.add_child(item_name)
+	var item_details := Label.new()
+	item_details.text = "ATAQUE %d  ·  PESO %s  ·  DURABILIDAD %d USOS" % [
+		int(current.get("attack", 0)), str(current.get("weight", "—")),
+		int(current.get("uses", 0))]
+	item_details.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	item_details.add_theme_color_override("font_color", C_TEXT)
+	page.add_child(item_details)
+
+	page.add_child(_heading("ARMAS DOCUMENTADAS · FEBRERO 2011"))
+	for item in weapons:
+		var item_id := str(item.get("id", ""))
+		var cost: Dictionary = item.get("cost", {})
+		var currency := str(cost.get("currency", "Denarii"))
+		var amount := int(cost.get("amount", 0))
+		var owned := equipment_owned.has(item_id)
+		var equipped := equipped_weapon_id == item_id
+		var uses_left := int(equipment_owned.get(item_id, 0))
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		var details := Label.new()
+		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		details.text = "%s\nATQ %d · %s · %d usos%s" % [
+			str(item.get("name", item_id)), int(item.get("attack", 0)),
+			str(item.get("weight", "—")), int(item.get("uses", 0)),
+			(" · RESTAN %d" % uses_left) if owned else ""]
+		details.add_theme_color_override("font_color", C_TEXT)
+		row.add_child(details)
+		var action := Button.new()
+		action.custom_minimum_size = Vector2(108, 48)
+		if equipped:
+			action.text = "EQUIPADA"
+			action.disabled = true
+		elif owned:
+			action.text = "EQUIPAR"
+			action.disabled = uses_left <= 0
+		else:
+			action.text = "COMPRAR\n%d %s" % [amount, "D" if currency == "Denarii" else "I"]
+			action.disabled = (denarii < amount) if currency == "Denarii" else (influence < amount)
+		action.pressed.connect(_purchase_or_equip_weapon.bind(item))
+		row.add_child(action)
+		page.add_child(row)
+
+func _purchase_or_equip_weapon(item: Dictionary) -> void:
+	var item_id := str(item.get("id", ""))
+	if item_id.is_empty():
+		return
+	if not equipment_owned.has(item_id):
+		var cost: Dictionary = item.get("cost", {})
+		var amount := int(cost.get("amount", 0))
+		if str(cost.get("currency", "Denarii")) == "Influence":
+			if influence < amount:
+				_set_status("No tienes influencia suficiente.")
+				return
+			influence -= amount
+		else:
+			if denarii < amount:
+				_set_status("No tienes denarios suficientes.")
+				return
+			denarii -= amount
+		equipment_owned[item_id] = int(item.get("uses", 1))
+	if int(equipment_owned.get(item_id, 0)) <= 0:
+		_set_status("Esta arma ya no tiene usos. Compra otra.")
+		return
+	equipped_weapon_id = item_id
+	_save_game()
+	_set_status("%s equipada." % str(item.get("name", "Arma")))
+	_show_tab("arsenal")
+
+
 func _train(stat: String) -> void:
 	if denarii < 5:
 		_set_status("No tienes suficientes denarios para entrenar.")
@@ -404,7 +565,21 @@ func _fight() -> void:
 		return
 	energy -= 1
 	var fighter: Dictionary = roster[selected_index]
-	var own_power := float(fighter.get("speed", 1)) + float(fighter.get("brawn", 1)) * 2.0 + float(fighter.get("vitality", 1)) * 0.55 + randf_range(-4.0, 4.0)
+	var weapon_attack := 0
+	if not equipped_weapon_id.is_empty() and equipment_owned.has(equipped_weapon_id):
+		var weapon_path := "res://game/data/equipment_catalog_2011_02.json"
+		var weapon_file := FileAccess.open(weapon_path, FileAccess.READ)
+		if weapon_file:
+			var catalog: Dictionary = JSON.parse_string(weapon_file.get_as_text())
+			for weapon in catalog.get("categories", {}).get("weapons", []):
+				if str(weapon.get("id", "")) == equipped_weapon_id:
+					weapon_attack = int(weapon.get("attack", 0))
+					break
+	var own_power := float(fighter.get("speed", 1)) + float(fighter.get("brawn", 1)) * 2.0 + float(fighter.get("vitality", 1)) * 0.55 + float(weapon_attack) + randf_range(-4.0, 4.0)
+	if not equipped_weapon_id.is_empty() and equipment_owned.has(equipped_weapon_id):
+		equipment_owned[equipped_weapon_id] = maxi(0, int(equipment_owned[equipped_weapon_id]) - 1)
+		if int(equipment_owned[equipped_weapon_id]) <= 0:
+			equipped_weapon_id = ""
 	var enemy_power := randf_range(19.0, 29.0)
 	var won := own_power >= enemy_power
 	var result_text := ""
