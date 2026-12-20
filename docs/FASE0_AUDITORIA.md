@@ -81,3 +81,22 @@ No se modificó ni eliminó ningún recurso original.
 ## 9. Limitación de acceso al paquete de preservación
 
 La auditoría de esta sesión se realizó sobre el repositorio conectado y sus archivos accesibles. El ZIP mencionado en conversaciones anteriores no está adjunto como archivo accesible en esta sesión ni aparece en la búsqueda de archivos de Library; por ello no se afirma haber vuelto a extraerlo ni calcular hashes de su contenido. El inventario previo del repositorio afirma que el dossier inicial era documental y no incluía assets del cliente.
+
+## 10. Estructura documentada del ZIP de preservación
+
+La inspección del paquete en la conversación previa registró 29 directorios organizados así:
+
+- `00_DOCUMENTACION/`: `informacion_del_juego`, `mecanicas`, `interfaz`, `mapa_de_navegacion`.
+- `01_INTERFAZ/`: `menus`, `botones`, `ventanas`, `iconos`, `fondos`.
+- `02_PERSONAJES/`: `gladiadores`, `enemigos`, `personajes_secundarios`, `retratos`.
+- `03_EQUIPAMIENTO/`: `armas`, `escudos`, `armaduras`, `mejoras`.
+- `04_ESCENARIOS/`: `ludus`, `arena`, `interiores`, `fondos`.
+- `05_ANIMACIONES/`: `combate`, `personajes`, `efectos`, `transiciones`.
+- `06_AUDIO/`: `musica`, `efectos`, `ambiente`, `voces`.
+- `07_VIDEOS/`: `gameplay`, `combates`, `menus`.
+- `08_RECURSOS_ORIGINALES/`: `SWF`, `XML`, `JSON`, `OTROS`.
+- `09_INVENTARIO/`: `archivos_recuperados.csv`, `archivos_pendientes.csv`, `referencias_visuales`.
+
+El paquete fue descrito como un dossier estructurado de investigación y preservación, no como un volcado completo del cliente. La evidencia disponible indica que no contenía los binarios originales del juego, sprites, música, efectos, animaciones ni un SWF cliente verificado. La mención de carpetas temáticas no implica que contuvieran assets.
+
+La sesión actual no tiene acceso a los bytes del ZIP para recalcular el hash global ni reextraerlo. El inventario Git se limita a los archivos que sí están versionados en el repositorio.
