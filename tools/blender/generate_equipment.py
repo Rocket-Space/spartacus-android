@@ -14,7 +14,7 @@ os.makedirs(PREVIEW_OUT, exist_ok=True)
 def clear_scene():
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    for datablocks in (bpy.data.meshes, bpy.data.curves, bpy.data.materials, bpy.data.cameras, bpy.data.lights):
+    for datablocks in (bpy.data.meshes, bpy.data.curves, bpy.data.cameras, bpy.data.lights):
         for block in list(datablocks):
             if block.users == 0:
                 datablocks.remove(block)
@@ -178,6 +178,8 @@ def export_asset(asset_id, build_fn, metadata):
     setup_camera()
     bpy.ops.object.select_all(action="DESELECT")
     root.select_set(True)
+    for obj in parts:
+        obj.select_set(True)
     bpy.context.view_layer.objects.active=root
     glb=os.path.join(OUT, asset_id+".glb")
     bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB", use_selection=True, export_apply=True)
