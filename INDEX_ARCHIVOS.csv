@@ -1,13 +1,13 @@
 path,category,extension,mime_type,size_bytes,sha256,provenance_status
-.github/workflows/android-apk.yml,project_source,.yml,text/yaml,6530,,PROJECT_FILE
+.github/workflows/android-apk.yml,project_source,.yml,text/yaml,6880,,PROJECT_FILE
 PRESERVATION_SOURCE/00_DOCUMENTACION/README_PRINCIPAL.md,documentation_or_evidence,.md,text/markdown,1118,,PROJECT_FILE
 PRESERVATION_SOURCE/09_INVENTARIO/.gdignore,documentation_or_evidence,.gdignore,application/octet-stream,83,,PROJECT_FILE
 PRESERVATION_SOURCE/09_INVENTARIO/inventario_inicial.csv,documentation_or_evidence,.csv,text/csv,1602,,PROJECT_FILE
-README.md,project_file,.md,text/markdown,946,,PROJECT_FILE
+README.md,project_file,.md,text/markdown,2026,,PROJECT_FILE
 docs/ANDROID_BUILD.md,documentation_or_evidence,.md,text/markdown,544,,PROJECT_FILE
 docs/ANDROID_UPDATES.md,documentation_or_evidence,.md,text/markdown,2028,,PROJECT_FILE
 docs/ARCHIVO_VISUAL_GLADIADORES.md,documentation_or_evidence,.md,text/markdown,3081,,PROJECT_FILE
-docs/AUDITORIA_VISUAL.md,documentation_or_evidence,.md,text/markdown,,,"PROJECT_FILE — new"
+docs/AUDITORIA_VISUAL.md,documentation_or_evidence,.md,text/markdown,4172,,PROJECT_FILE
 docs/ESTADO_DE_EVIDENCIA.md,documentation_or_evidence,.md,text/markdown,1280,,PROJECT_FILE
 docs/FASE0_AUDITORIA.md,documentation_or_evidence,.md,text/markdown,7262,,PROJECT_FILE
 docs/FASE0_AUDITORIA_ACTUALIZADA.md,documentation_or_evidence,.md,text/markdown,9270,,PROJECT_FILE
@@ -32,13 +32,15 @@ game/scenes/main.tscn,project_source,.tscn,application/octet-stream,278,,PROJECT
 game/scripts/appearance_archive.gd,project_source,.gd,application/octet-stream,5985,,PROJECT_FILE
 game/scripts/main.gd,project_source,.gd,application/octet-stream,17511,,PROJECT_FILE
 project.godot,project_file,.godot,application/octet-stream,959,,PROJECT_FILE
-tools/generate_file_index.py,project_source,.py,text/x-python,,,"PROJECT_FILE — new"
 recursos/README.md,resource_other,.md,text/markdown,,,"RESOURCE_CATALOG — new"
-recursos/referencias/README.md,resource_other,.md,text/markdown,,,"RESOURCE_CATALOG — new"
-recursos/imagenes/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
-recursos/videos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
 recursos/audio/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
-recursos/texturas/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
+recursos/imagenes/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
 recursos/modelos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
-recursos/reconstruidos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
 recursos/placeholders/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
+recursos/reconstruidos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
+recursos/referencias/README.md,resource_other,.md,text/markdown,,,"RESOURCE_CATALOG — new"
+recursos/texturas/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
+recursos/videos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
+tools/capture_android_ui.sh,project_source,.sh,text/x-shellscript,678,,PROJECT_FILE
+tools/compare_screenshots.py,project_source,.py,text/x-python,2054,,PROJECT_FILE
+tools/generate_file_index.py,project_source,.py,text/x-python,2358,,PROJECT_FILE
