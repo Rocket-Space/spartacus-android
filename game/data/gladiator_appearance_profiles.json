@@ -1,48 +1,262 @@
 {
-  "schema_version": 1,
-  "status": "REFERENCE_SCHEMA_PENDING_VISUAL_ASSETS",
-  "historical_policy": "The 2011 Facebook game review states that gladiators have different looks but no cosmetic customization except weapons and armor. These are fixed gladiator appearance records, not a player-facing face/hair creator.",
-  "sources": [
-    {
-      "url": "https://zireael07.wordpress.com/2011/09/15/spartacus-the-game-on-facebook-review/",
-      "date": "2011-09-15",
-      "claim": "Different gladiator appearances; no cosmetic customization besides weapons and armor; Carthaginian, Thracian and Roman birthplaces."
-    },
-    {
-      "url": "https://www.gameyum.com/facebook-games/106888-clash-with-other-gladiators-spartacus-on-facebook/",
-      "claim": "Review says gladiators have different looks, no customization beyond equipment."
-    }
-  ],
-  "birthplace_profiles": [
+  "schema_version": 2,
+  "status": "EVIDENCE_CATALOGUE_RECONSTRUCTION_PENDING",
+  "policy": {
+    "objective": "Reconstruct fixed appearances from historical screenshots of the Facebook game, including captures published by players.",
+    "primary_reference": "In-game screenshots only. TV actors, promotional photography and generic Roman art are not evidence of original game appearance.",
+    "rear_view": "Use verified front/side contours; infer unseen rear geometry only as RECONSTRUCTED, never ORIGINAL_VERIFIED.",
+    "free_cosmetic_creator": false,
+    "no_nationality_stereotypes": true
+  },
+  "origins": [
     {
       "id": "origin_carthaginian",
-      "display_name": "Carthaginian",
-      "evidence": "explicitly named in 2011 review",
-      "confidence": "medium",
-      "face_profile_id": null,
-      "hair_profile_id": null,
-      "body_profile_id": null,
-      "visual_reference_status": "NEEDS_INDIVIDUAL_GLADIATOR_SCREENSHOTS"
+      "name": "Carthaginian",
+      "evidence": "SRC-029",
+      "visual_status": "ORIGIN_VERIFIED_APPEARANCE_UNDOCUMENTED"
     },
     {
       "id": "origin_thracian",
-      "display_name": "Thracian",
-      "evidence": "explicitly named in 2011 review",
-      "confidence": "medium",
-      "face_profile_id": null,
-      "hair_profile_id": null,
-      "body_profile_id": null,
-      "visual_reference_status": "NEEDS_INDIVIDUAL_GLADIATOR_SCREENSHOTS"
+      "name": "Thracian",
+      "evidence": "SRC-029",
+      "visual_status": "ORIGIN_VERIFIED_APPEARANCE_UNDOCUMENTED"
     },
     {
       "id": "origin_roman",
-      "display_name": "Roman",
-      "evidence": "explicitly named in 2011 review",
-      "confidence": "medium",
+      "name": "Roman",
+      "evidence": "SRC-029",
+      "visual_status": "ORIGIN_VERIFIED_APPEARANCE_UNDOCUMENTED"
+    }
+  ],
+  "screenshot_references": [
+    {
+      "id": "SRC-009",
+      "label": "Donanimhaber Ludus roster",
+      "url": "https://store.donanimhaber.com/45/21/a2/4521a27ff040dcf4e1305db7736288be.png",
+      "page": "https://forum.donanimhaber.com/spartacus-gods-of-the-arena-yeni-facebook-oyunu--46973656",
+      "coverage": [
+        "roster",
+        "portraits"
+      ],
+      "rights": "REFERENCE_ONLY_DO_NOT_REDISTRIBUTE"
+    },
+    {
+      "id": "SRC-011",
+      "label": "Gameyum Ludus screenshot",
+      "url": "https://img.bhs4.com/e0/b/e0b007e23b61b196af7ed2bb112c4047c3d0f819_large.jpg",
+      "page": "https://www.gameyum.com/facebook-games/106888-clash-with-other-gladiators-spartacus-on-facebook/",
+      "coverage": [
+        "ludus",
+        "selected_gladiator"
+      ],
+      "rights": "REFERENCE_ONLY_DO_NOT_REDISTRIBUTE"
+    },
+    {
+      "id": "SRC-012",
+      "label": "TuExpertoJuegos screenshot 1",
+      "url": "https://www.tuexpertojuegos.com/wp-content/uploads/2011/03/Spartacus.jpg",
+      "page": "https://www.tuexpertojuegos.com/2011/03/14/spartacus-gods-of-the-arena-juega-gratis-al-juego-de-spartacus-en-facebook/",
+      "coverage": [
+        "in_game_character"
+      ],
+      "rights": "REFERENCE_ONLY_DO_NOT_REDISTRIBUTE"
+    },
+    {
+      "id": "SRC-013",
+      "label": "TuExpertoJuegos screenshot 2",
+      "url": "https://www.tuexpertojuegos.com/wp-content/uploads/2011/03/Spartacus-21.jpg",
+      "page": "https://www.tuexpertojuegos.com/2011/03/14/spartacus-gods-of-the-arena-juega-gratis-al-juego-de-spartacus-en-facebook/",
+      "coverage": [
+        "in_game_character"
+      ],
+      "rights": "REFERENCE_ONLY_DO_NOT_REDISTRIBUTE"
+    },
+    {
+      "id": "SRC-019",
+      "label": "Inside Social Games / Large Animal Games screenshots",
+      "url": "https://social-networking-games.blogspot.com/2011/05/large-animal-games-6waves-starz-look-to.html",
+      "page": "https://social-networking-games.blogspot.com/2011/05/large-animal-games-6waves-starz-look-to.html",
+      "coverage": [
+        "gameplay",
+        "Oenomaus"
+      ],
+      "rights": "REFERENCE_ONLY_DO_NOT_REDISTRIBUTE"
+    },
+    {
+      "id": "SRC-024",
+      "label": "Juego Social combat screenshot",
+      "url": "https://3.bp.blogspot.com/-ueqP6YgtUN0/Tqg_LkzlIoI/AAAAAAAABOE/fpnIouLpxqs/s1600/spartacus_juego_social.jpg",
+      "page": "https://juego-social.blogspot.com/2011/10/juego-social-de-la-serie-spartacus.html",
+      "coverage": [
+        "combat",
+        "two_gladiators"
+      ],
+      "rights": "REFERENCE_ONLY_DO_NOT_REDISTRIBUTE"
+    },
+    {
+      "id": "SRC-025",
+      "label": "Download.com.vn recruitment screenshot",
+      "url": "https://st.download.com.vn/Data/image/2012/Thang9/01/Spartacus-The-Game-3.jpg",
+      "page": "https://download.com.vn/spartacus-the-game-49193",
+      "coverage": [
+        "recruitment",
+        "Gannicus",
+        "Varro",
+        "Caburus"
+      ],
+      "rights": "REFERENCE_ONLY_DO_NOT_REDISTRIBUTE"
+    },
+    {
+      "id": "SRC-020",
+      "label": "Contributing artist portfolio compilation",
+      "url": "https://www.deviantart.com/nightmaregk13/art/Spartacus-The-Game---artwork-compilation-331246405",
+      "page": "https://www.deviantart.com/nightmaregk13/art/Spartacus-The-Game---artwork-compilation-331246405",
+      "coverage": [
+        "Pericles",
+        "Mars",
+        "Ashur",
+        "Scorpion",
+        "Champion",
+        "Egyptian_set"
+      ],
+      "rights": "REFERENCE_ONLY_DO_NOT_REDISTRIBUTE"
+    }
+  ],
+  "gladiators": [
+    {
+      "id": "gannicus",
+      "name": "Gannicus",
+      "evidence": [
+        "SRC-025"
+      ],
+      "visual_status": "SCREENSHOT_OR_ARTIST_REFERENCE_IDENTIFIED",
       "face_profile_id": null,
-      "hair_profile_id": null,
+      "hairstyle_id": null,
+      "facial_hair_id": null,
       "body_profile_id": null,
-      "visual_reference_status": "NEEDS_INDIVIDUAL_GLADIATOR_SCREENSHOTS"
+      "front": "PENDING_CROP_REVIEW",
+      "side": "PENDING_CROP_REVIEW",
+      "rear": "NOT_VISIBLE_RECONSTRUCTION_PENDING"
+    },
+    {
+      "id": "varro",
+      "name": "Varro",
+      "evidence": [
+        "SRC-025"
+      ],
+      "visual_status": "SCREENSHOT_OR_ARTIST_REFERENCE_IDENTIFIED",
+      "face_profile_id": null,
+      "hairstyle_id": null,
+      "facial_hair_id": null,
+      "body_profile_id": null,
+      "front": "PENDING_CROP_REVIEW",
+      "side": "PENDING_CROP_REVIEW",
+      "rear": "NOT_VISIBLE_RECONSTRUCTION_PENDING"
+    },
+    {
+      "id": "caburus",
+      "name": "Caburus",
+      "evidence": [
+        "SRC-025"
+      ],
+      "visual_status": "SCREENSHOT_OR_ARTIST_REFERENCE_IDENTIFIED",
+      "face_profile_id": null,
+      "hairstyle_id": null,
+      "facial_hair_id": null,
+      "body_profile_id": null,
+      "front": "PENDING_CROP_REVIEW",
+      "side": "PENDING_CROP_REVIEW",
+      "rear": "NOT_VISIBLE_RECONSTRUCTION_PENDING"
+    },
+    {
+      "id": "oenomaus",
+      "name": "Oenomaus",
+      "evidence": [
+        "SRC-019"
+      ],
+      "visual_status": "SCREENSHOT_OR_ARTIST_REFERENCE_IDENTIFIED",
+      "face_profile_id": null,
+      "hairstyle_id": null,
+      "facial_hair_id": null,
+      "body_profile_id": null,
+      "front": "PENDING_CROP_REVIEW",
+      "side": "PENDING_CROP_REVIEW",
+      "rear": "NOT_VISIBLE_RECONSTRUCTION_PENDING"
+    },
+    {
+      "id": "pericles",
+      "name": "Pericles",
+      "evidence": [
+        "SRC-020"
+      ],
+      "visual_status": "SCREENSHOT_OR_ARTIST_REFERENCE_IDENTIFIED",
+      "face_profile_id": null,
+      "hairstyle_id": null,
+      "facial_hair_id": null,
+      "body_profile_id": null,
+      "front": "PENDING_CROP_REVIEW",
+      "side": "PENDING_CROP_REVIEW",
+      "rear": "NOT_VISIBLE_RECONSTRUCTION_PENDING"
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "evidence": [
+        "SRC-020"
+      ],
+      "visual_status": "SCREENSHOT_OR_ARTIST_REFERENCE_IDENTIFIED",
+      "face_profile_id": null,
+      "hairstyle_id": null,
+      "facial_hair_id": null,
+      "body_profile_id": null,
+      "front": "PENDING_CROP_REVIEW",
+      "side": "PENDING_CROP_REVIEW",
+      "rear": "NOT_VISIBLE_RECONSTRUCTION_PENDING"
+    },
+    {
+      "id": "ashur",
+      "name": "Ashur",
+      "evidence": [
+        "SRC-020"
+      ],
+      "visual_status": "SCREENSHOT_OR_ARTIST_REFERENCE_IDENTIFIED",
+      "face_profile_id": null,
+      "hairstyle_id": null,
+      "facial_hair_id": null,
+      "body_profile_id": null,
+      "front": "PENDING_CROP_REVIEW",
+      "side": "PENDING_CROP_REVIEW",
+      "rear": "NOT_VISIBLE_RECONSTRUCTION_PENDING"
+    },
+    {
+      "id": "scorpion",
+      "name": "Scorpion",
+      "evidence": [
+        "SRC-020"
+      ],
+      "visual_status": "SCREENSHOT_OR_ARTIST_REFERENCE_IDENTIFIED",
+      "face_profile_id": null,
+      "hairstyle_id": null,
+      "facial_hair_id": null,
+      "body_profile_id": null,
+      "front": "PENDING_CROP_REVIEW",
+      "side": "PENDING_CROP_REVIEW",
+      "rear": "NOT_VISIBLE_RECONSTRUCTION_PENDING"
+    },
+    {
+      "id": "champion",
+      "name": "Champion",
+      "evidence": [
+        "SRC-020"
+      ],
+      "visual_status": "SCREENSHOT_OR_ARTIST_REFERENCE_IDENTIFIED",
+      "face_profile_id": null,
+      "hairstyle_id": null,
+      "facial_hair_id": null,
+      "body_profile_id": null,
+      "front": "PENDING_CROP_REVIEW",
+      "side": "PENDING_CROP_REVIEW",
+      "rear": "NOT_VISIBLE_RECONSTRUCTION_PENDING"
     }
   ],
   "appearance_components": {
@@ -50,18 +264,23 @@
     "hairstyles": [],
     "facial_hair_profiles": [],
     "skin_tones": [],
-    "body_types": [],
-    "equipment_overlays": [
-      "helmet",
-      "armor",
-      "weapon",
-      "shield"
-    ]
+    "body_types": []
   },
-  "rules": [
-    "Do not infer face or hair designs from nationality stereotypes.",
-    "Do not claim a hairstyle is original until matched to an in-game screenshot or original asset.",
-    "A fixed preset may combine face, hairstyle, facial hair, body and origin after the visual evidence is catalogued.",
-    "A freely editable appearance creator is a non-original extension and must be labeled as such."
-  ]
+  "workflow": [
+    "Catalog original game/player screenshots with URL, date and rights.",
+    "Crop visible gladiators for analysis without altering source masters.",
+    "Group crops by identity and game version.",
+    "Record frontal hairline, temples, sideburns, sides, crown, nape and rear visibility independently.",
+    "Build 3D hair geometry from verified front/side contours.",
+    "Reconstruct unseen rear geometry only with RECONSTRUCTED status.",
+    "Keep face, hair, facial hair, skin tone, body and equipment independent.",
+    "Assign fixed appearance presets only after visual review."
+  ],
+  "status_legend": {
+    "ORIGINAL_VERIFIED": "Recovered from original assets or unambiguous in-game evidence.",
+    "SCREENSHOT_OR_ARTIST_REFERENCE_IDENTIFIED": "Historical game screenshot or credited artist reference located; detailed visual extraction pending.",
+    "RECONSTRUCTED": "Inferred geometry for angles absent from references.",
+    "PENDING_CROP_REVIEW": "Image exists but specific visual features have not been checked.",
+    "PLACEHOLDER": "Non-original temporary content."
+  }
 }
