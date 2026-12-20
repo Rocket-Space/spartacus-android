@@ -61,6 +61,9 @@ Esta es una pista concreta para localizar arte fuente y documentación de produc
 
 Los nombres, precios, ataque/defensa, peso y usos son evidencia de la guía; no son geometría visual ni modelos originales. Cascos aparecen mencionados en una revisión de 2011, pero faltan nombres/estadísticas completas en la tabla de febrero. No se inventa un catálogo de botas.
 
+### ¿El juego original utilizaba modelos 3D?
+Las capturas de interfaz y combate localizadas muestran personajes y equipamiento como ilustraciones 2D renderizadas dentro de la interfaz. No se ha encontrado evidencia de que el cliente de 2011 utilizara mallas 3D exportables. Por eso, Blender se usa aquí para crear una base geométrica y previsualizaciones temporales; el objetivo de fidelidad visual final probablemente requiera reconstruir sprites/ilustraciones 2D y sus animaciones, no sustituirlos por modelos 3D genéricos. Referencias: https://st.download.com.vn/Data/image/2012/Thang9/01/Spartacus-The-Game-3.jpg y https://st.download.com.vn/Data/image/2012/Thang9/01/Spartacus-The-Game-4.jpg.
+
 ### Modelos Blender generados por este proyecto
 `tools/blender/generate_equipment.py` genera 22 mallas low-poly GLB y sus vistas previas PNG:
 - 12 armas (3 formas × 4 materiales).
