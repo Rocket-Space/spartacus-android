@@ -1,0 +1,4 @@
+asset_id,name,category,status,provenance,source_file_or_url,capture_date,format,dimensions_or_duration,sha256,notes,confidence
+SWF-001,yo033.swf,SWF,PENDING,Promotional CDN cited in dossier,,,,,Not included; teaser not verified as game client,low
+AUD-001,Original game music,audio,PENDING,,,,,,,Not located in archive,none
+GAME-001,Full gameplay capture,video,PENDING,,,,,,,Not included; required to validate screens and flows,none
