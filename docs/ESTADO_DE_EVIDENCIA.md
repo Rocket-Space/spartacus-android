@@ -9,5 +9,9 @@ Clasificación:
 - REFERENCIA_SECUNDARIA: guías y artículos de terceros.
 - RECREACION: contenido nuevo.
 - PENDIENTE: recurso no localizado o no verificado.
+- RECHAZADO_COMO_CLIENTE: archivo examinado cuya atribución al juego no está respaldada y que tiene evidencia de uso genérico o ajeno.
 
-El SWF promocional `yo033.swf` está citado como teaser; no se ha verificado como cliente ejecutable.
+Corrección sobre yo033.swf:
+La URL http://cdn.springboard.gorillanation.com/storage/xplayer/yo033.swf aparece incrustada en un artículo de VidaExtra de enero de 2010 como reproductor Springboard para un vídeo de Dead or Alive: Paradise. No hay evidencia que vincule ese SWF con Spartacus. Se reclasifica como reproductor genérico de vídeo no relacionado, no como teaser del juego y no como cliente Flash. No descargar, integrar ni citar como recurso de Spartacus.
+
+El cliente original SWF/FLA de Spartacus sigue sin localizarse ni verificarse.
