@@ -78,8 +78,8 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y blender
-          blender --background --python tools/blender/generate_equipment.py
+          sudo apt-get install -y blender python3-numpy
+          PYTHONPATH=/usr/lib/python3/dist-packages blender --background --python tools/blender/generate_equipment.py
           test "$(find recursos/modelos/reconstruidos -maxdepth 1 -name '*.glb' | wc -l)" -eq 22
           test "$(find recursos/imagenes/equipamiento -maxdepth 1 -name '*.png' | wc -l)" -eq 22
           test -s recursos/modelos/reconstruidos/asset_manifest.json
