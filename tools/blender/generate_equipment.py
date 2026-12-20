@@ -8,8 +8,10 @@ from mathutils import Vector
 
 OUT = os.environ.get("SPARTACUS_ASSET_OUT", os.path.abspath("recursos/modelos/reconstruidos"))
 PREVIEW_OUT = os.environ.get("SPARTACUS_PREVIEW_OUT", os.path.abspath("recursos/imagenes/equipamiento"))
+BLEND_OUT = os.environ.get("SPARTACUS_BLEND_OUT", os.path.abspath("../spartacus_equipment_library.blend"))
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(PREVIEW_OUT, exist_ok=True)
+os.makedirs(os.path.dirname(BLEND_OUT), exist_ok=True)
 
 def clear_scene():
     bpy.ops.object.select_all(action="SELECT")
@@ -239,5 +241,5 @@ for index, (asset_id, builder) in enumerate(builders):
     for obj in parts:
         obj.parent = root
     root.location = ((index % 5) * 3.2, (index // 5) * 3.2, 0)
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "spartacus_equipment_library.blend"))
+bpy.ops.wm.save_as_mainfile(filepath=BLEND_OUT)
 print("Generated",len(items),"reconstructed equipment models, previews and editable Blender master.")

@@ -100,11 +100,11 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y blender python3-numpy xvfb
-          LIBGL_ALWAYS_SOFTWARE=1 PYTHONPATH=/usr/lib/python3/dist-packages xvfb-run -a blender --background --python tools/blender/generate_equipment.py
+          SPARTACUS_BLEND_OUT="$RUNNER_TEMP/spartacus_equipment_library.blend" LIBGL_ALWAYS_SOFTWARE=1 PYTHONPATH=/usr/lib/python3/dist-packages xvfb-run -a blender --background --python tools/blender/generate_equipment.py
           test "$(find recursos/modelos/reconstruidos -maxdepth 1 -name '*.glb' | wc -l)" -eq 22
           test "$(find recursos/imagenes/equipamiento -maxdepth 1 -name '*.png' | wc -l)" -eq 22
           test -s recursos/modelos/reconstruidos/asset_manifest.json
-          test -s recursos/modelos/reconstruidos/spartacus_equipment_library.blend
+          test -s "$RUNNER_TEMP/spartacus_equipment_library.blend"
 
       - name: Generate repository file index
         run: |
@@ -148,6 +148,9 @@ jobs:
           mkdir -p build
           godot --headless --path . --export-debug "Android" build/Spartacus-Gods-of-the-Arena-Android.apk
 
+      - name: Copy editable Blender master into build artifact
+        run: cp "$RUNNER_TEMP/spartacus_equipment_library.blend" build/spartacus_equipment_library.blend
+
       - name: Verify APK and ARM64 payload
         run: |
           set -euo pipefail
@@ -168,7 +171,7 @@ jobs:
             INDEX_ARCHIVOS.csv
             recursos/modelos/reconstruidos/*.glb
             recursos/modelos/reconstruidos/asset_manifest.json
-            recursos/modelos/reconstruidos/spartacus_equipment_library.blend
+            build/spartacus_equipment_library.blend
             recursos/imagenes/equipamiento/*.png
           if-no-files-found: error
           retention-days: 30
