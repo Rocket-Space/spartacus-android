@@ -1,0 +1,30 @@
+item_id,category,name,attack,defense,weight,currency,cost,uses,cost_per_use,source_id,source_date,confidence
+weapon_wood_gladius,weapon,Wood Gladius,1,,Light,Denarii,2,5,0.4,SRC-007,2011-02-06,medium
+weapon_wood_sica,weapon,Wood Sica,3,,Light,Denarii,16,4,4,SRC-007,2011-02-06,medium
+weapon_wood_spatha,weapon,Wood Spatha,3,,Light,Denarii,35,5,7,SRC-007,2011-02-06,medium
+weapon_copper_gladius,weapon,Copper Gladius,5,,Light,Denarii,95,9,10.5,SRC-007,2011-02-06,medium
+weapon_copper_sica,weapon,Copper Sica,7,,Light,Denarii,120,7,17.1,SRC-007,2011-02-06,medium
+weapon_copper_spatha,weapon,Copper Spatha,7,,Heavy,Denarii,154,9,17.1,SRC-007,2011-02-06,medium
+weapon_iron_gladius,weapon,Iron Gladius,9,,Heavy,Denarii,300,14,21.4,SRC-007,2011-02-06,medium
+weapon_iron_sica,weapon,Iron Sica,11,,Heavy,Denarii,325,12,27,SRC-007,2011-02-06,medium
+weapon_iron_spatha,weapon,Iron Spatha,11,,Very Heavy,Denarii,360,14,25.7,SRC-007,2011-02-06,medium
+weapon_bronze_gladius,weapon,Bronze Gladius,13,,Light,Denarii,1120,18,62.2,SRC-007,2011-02-06,medium
+weapon_bronze_sica,weapon,Bronze Sica,15,,Very Light,Denarii,1260,16,78.1,SRC-007,2011-02-06,medium
+weapon_bronze_spatha,weapon,Bronze Spatha,15,,Light,Denarii,1340,18,74.4,SRC-007,2011-02-06,medium
+armor_linen,armor,Linen Armor,,2,Very Light,Denarii,64,8,8,SRC-007,2011-02-06,medium
+armor_leather,armor,Leather Armor,,4,Light,Denarii,128,13,9.8,SRC-007,2011-02-06,medium
+armor_copper,armor,Copper Armor,,6,Heavy,Denarii,490,17,28.8,SRC-007,2011-02-06,medium
+armor_bronze,armor,Bronze Armor,,8,Heavy,Denarii,1149,21,54.7,SRC-007,2011-02-06,medium
+armor_bronze_protectorate,armor,Bronze Protectorate,,11,Heavy,Denarii,2094,25,83.7,SRC-007,2011-02-06,medium
+shield_wood_parma,shield,Wood Parma,0,1,Light,Denarii,12,10,1.2,SRC-007,2011-02-06,medium
+shield_wood_scutum,shield,Wood Scutum,0,3,Heavy,Denarii,38,10,3.8,SRC-007,2011-02-06,medium
+shield_copper_parma,shield,Copper Parma,1,2,Light,Denarii,64,14,4.5,SRC-007,2011-02-06,medium
+shield_copper_scutum,shield,Copper Scutum,0,4,Very Heavy,Denarii,160,14,11.4,SRC-007,2011-02-06,medium
+shield_iron_parma,shield,Iron Parma,1,3,Heavy,Denarii,144,18,8,SRC-007,2011-02-06,medium
+shield_iron_scutum,shield,Iron Scutum,0,6,Very Heavy,Denarii,480,18,26.6,SRC-007,2011-02-06,medium
+shield_spiked_iron_scutum,shield,Spiked Iron Scutum,2,6,Very Heavy,Denarii,720,20,36,SRC-007,2011-02-06,medium
+shield_bronze_parma,shield,Bronze Parma,1,5,Very Light,Denarii,694,27,25.7,SRC-007,2011-02-06,medium
+shield_bronze_scutum,shield,Bronze Scutum,0,8,Heavy,Denarii,996,21,47.4,SRC-007,2011-02-06,medium
+shield_spiked_bronze_scutum,shield,Spiked Bronze Scutum,3,8,Very Heavy,Influence,150,21,7.1,SRC-007,2011-02-06,medium
+helmet_pending,helmet,UNVERIFIED,,,,,,,,SRC-008,2011-09-15,low
+boots_pending,boots,UNVERIFIED,,,,,,,,,,none
