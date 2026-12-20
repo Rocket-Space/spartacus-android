@@ -50,6 +50,7 @@ func _process(delta: float) -> void:
 
 func _ready() -> void:
 	_load_game()
+	_load_equipment_catalog()
 	_build_shell()
 	energy_timer = Timer.new()
 	energy_timer.wait_time = 30.0
