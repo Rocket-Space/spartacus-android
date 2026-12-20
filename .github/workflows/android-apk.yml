@@ -104,6 +104,7 @@ jobs:
           test "$(find recursos/modelos/reconstruidos -maxdepth 1 -name '*.glb' | wc -l)" -eq 22
           test "$(find recursos/imagenes/equipamiento -maxdepth 1 -name '*.png' | wc -l)" -eq 22
           test -s recursos/modelos/reconstruidos/asset_manifest.json
+          test -s recursos/modelos/reconstruidos/spartacus_equipment_library.blend
 
       - name: Generate repository file index
         run: |
@@ -167,6 +168,7 @@ jobs:
             INDEX_ARCHIVOS.csv
             recursos/modelos/reconstruidos/*.glb
             recursos/modelos/reconstruidos/asset_manifest.json
+            recursos/modelos/reconstruidos/spartacus_equipment_library.blend
             recursos/imagenes/equipamiento/*.png
           if-no-files-found: error
           retention-days: 30
