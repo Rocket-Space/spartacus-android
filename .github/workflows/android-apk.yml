@@ -74,6 +74,16 @@ jobs:
           export/android/debug_keystore = "$HOME/.android/debug.keystore"
           EOF
 
+      - name: Generate repository file index
+        run: |
+          python3 tools/generate_file_index.py
+          test -s INDEX_ARCHIVOS.csv
+          test -d recursos/imagenes
+          test -d recursos/videos
+          test -d recursos/audio
+          test -d recursos/texturas
+          test -d recursos/modelos
+
       - name: Validate project structure
         run: |
           test -f project.godot
@@ -120,6 +130,7 @@ jobs:
           path: |
             build/Spartacus-Gods-of-the-Arena-Android.apk
             build/SHA256SUMS.txt
+            INDEX_ARCHIVOS.csv
           if-no-files-found: error
           retention-days: 30
 
