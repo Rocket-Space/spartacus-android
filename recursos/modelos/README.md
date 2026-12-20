@@ -1,0 +1,14 @@
+# Modelos 3D
+
+- `reconstruidos/`: modelos generados por Blender a partir de nombres, categorías y materiales descritos en el catálogo histórico.
+- Todos llevan clasificación `RECONSTRUCTED`.
+- Ningún GLB de esta carpeta se ha extraído del cliente original.
+- No mezclar con futuros archivos `ORIGINAL_VERIFICADO`.
+
+Generación local (requiere Blender 3.x o 4.x con el exportador glTF):
+
+```bash
+blender --background --python tools/blender/generate_equipment.py
+```
+
+La ejecución genera 22 GLB y 22 PNG de previsualización. Los GLB se incluyen en el APK desde CI y se prueban mediante Godot antes de exportar.
