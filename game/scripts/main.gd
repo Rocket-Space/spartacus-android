@@ -42,6 +42,10 @@ var equipped_weapon_id := ""
 var selected_weapon: Dictionary = {}
 var preview_model: Node3D
 
+func _process(delta: float) -> void:
+	if preview_model != null and is_instance_valid(preview_model) and active_tab == "arsenal":
+		preview_model.rotate_y(delta * 0.45)
+
 func _ready() -> void:
 	_load_game()
 	_build_shell()
