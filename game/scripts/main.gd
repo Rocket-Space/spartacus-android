@@ -105,7 +105,16 @@ func _build_title_bar() -> Control:
         button.custom_minimum_size = Vector2(96, 38)
         row.add_child(button)
 
+    var archive_button := Button.new()
+    archive_button.text = "VISUAL ARCHIVE"
+    archive_button.custom_minimum_size = Vector2(128, 38)
+    archive_button.pressed.connect(_open_appearance_archive)
+    row.add_child(archive_button)
+
     return panel
+
+func _open_appearance_archive() -> void:
+    get_tree().change_scene_to_file("res://game/scenes/appearance_archive.tscn")
 
 func _build_resource_bar() -> Control:
     var panel := _panel(C_PANEL_ALT)
