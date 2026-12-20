@@ -103,10 +103,7 @@ jobs:
             VERSION="${GITHUB_REF_NAME#v}"
           fi
           VERSION_CODE="$GITHUB_RUN_NUMBER"
-          sed -i "s|^config/version=.*|config/version=\\"$VERSION\\"|" project.godot
-          sed -i "s|^version/code=.*|version/code=$VERSION_CODE|" export_presets.cfg
-          sed -i "s|^version/name=.*|version/name=\\"$VERSION\\"|" export_presets.cfg
-          echo "Building version $VERSION (versionCode $VERSION_CODE)"
+          python3 tools/set_android_version.py "$VERSION" "$VERSION_CODE"
 
       - name: Export Android APK
         run: |
