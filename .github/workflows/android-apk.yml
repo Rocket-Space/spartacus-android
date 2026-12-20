@@ -107,6 +107,9 @@ jobs:
       - name: Launch main scene smoke test
         run: godot --headless --path . --quit-after 5
 
+      - name: Test generated equipment models
+        run: godot --headless --path . --script res://game/tests/test_equipment.gd
+
       - name: Set Android version from CI run
         shell: bash
         run: |
