@@ -11,4 +11,4 @@ Generación local (requiere Blender 3.x o 4.x con el exportador glTF):
 blender --background --python tools/blender/generate_equipment.py
 ```
 
-La ejecución genera 22 GLB y 22 PNG de previsualización. Los GLB se incluyen en el APK desde CI y se prueban mediante Godot antes de exportar.
+La ejecución genera 22 GLB, 22 PNG de previsualización y un proyecto maestro editable `spartacus_equipment_library.blend` con todos los objetos organizados en una cuadrícula. Los GLB se incluyen en el APK desde CI y se prueban mediante Godot antes de exportar.
