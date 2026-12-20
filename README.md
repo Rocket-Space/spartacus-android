@@ -13,3 +13,27 @@ El workflow `Android APK` compila un APK de depuración y lo publica como artefa
 
 ## Evidencia
 Ver `docs/ESTADO_DE_EVIDENCIA.md` y `PRESERVATION_SOURCE/00_DOCUMENTACION/README_PRINCIPAL.md`. No clasificar como original ningún recurso que no tenga procedencia e integridad verificables.
+
+## Recursos e inventario
+
+- Carpeta central: `recursos/` (imágenes, vídeos, audio, texturas, modelos, referencias, reconstruidos y placeholders).
+- Índice de archivos: `INDEX_ARCHIVOS.csv`.
+- Regenerar el índice y sus SHA-256: `python3 tools/generate_file_index.py`.
+- La CI vuelve a generar el índice y lo incluye con el artefacto de Android.
+
+## Auditoría de interfaz
+
+La metodología y los hallazgos iniciales están en `docs/AUDITORIA_VISUAL.md`. Para capturar la pantalla real del APK en un Android conectado por ADB:
+
+```bash
+bash tools/capture_android_ui.sh
+```
+
+Para comparar una referencia local con la captura:
+
+```bash
+python3 -m pip install Pillow
+python3 tools/compare_screenshots.py ruta/referencia.png artifacts/visual/current/apk-screen.png
+```
+
+El comparador genera una superposición al 50 %, una imagen de diferencias y métricas básicas. La comparación pixel a pixel requiere misma pantalla, versión, orientación, resolución y escala. Las capturas de terceros se mantienen como referencias externas y no se integran al APK sin verificar permisos.
