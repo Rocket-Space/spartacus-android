@@ -132,7 +132,7 @@ func _profile_card(data: Dictionary) -> Control:
     angles.add_theme_color_override("font_color", TEXT)
     column.add_child(angles)
     var evidence := Label.new()
-    evidence.text = "Fuentes: " + ", ".join(data.get("evidence", []))
+    evidence.text = "Fuentes: " + str(data.get("evidence", []))
     evidence.add_theme_color_override("font_color", MUTED)
     column.add_child(evidence)
     return card
