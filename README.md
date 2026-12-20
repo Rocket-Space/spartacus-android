@@ -20,6 +20,9 @@ Ver `docs/ESTADO_DE_EVIDENCIA.md` y `PRESERVATION_SOURCE/00_DOCUMENTACION/README
 - Índice de archivos: `INDEX_ARCHIVOS.csv`.
 - Regenerar el índice y sus SHA-256: `python3 tools/generate_file_index.py`.
 - La CI vuelve a generar el índice y lo incluye con el artefacto de Android.
+- Blender genera 12 armas y 10 escudos reconstruidos desde el catálogo histórico; los GLB/PNG se incluyen en el APK y en el artefacto CI. Ejecutar `blender --background --python tools/blender/generate_equipment.py` para regenerarlos.
+- La pestaña **ARSENAL** permite previsualizar, comprar y equipar armas; sus usos se consumen en combate. Los modelos son reconstrucciones, no assets originales extraídos.
+- Investigación de scripts, arte, modelos y música: `docs/INVESTIGACION_SCRIPTS_MODELOS_AUDIO.md`. El audio original está pendiente de recuperación.
 
 ## Auditoría de interfaz
 
