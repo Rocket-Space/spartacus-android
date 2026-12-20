@@ -1,4 +1,5 @@
 asset_id,name,category,status,provenance,source_file_or_url,capture_date,format,dimensions_or_duration,sha256,notes,confidence
-SWF-001,yo033.swf,SWF,PENDING,Promotional CDN cited in dossier,,,,,Not included; teaser not verified as game client,low
+SWF-001,yo033.swf,generic_video_player,REJECTED_AS_GAME_CLIENT,Springboard player embedded in unrelated Dead or Alive Paradise article,http://cdn.springboard.gorillanation.com/storage/xplayer/yo033.swf,,,SWF,,,Same URL used as a generic video player; no Spartacus relation established,high
 AUD-001,Original game music,audio,PENDING,,,,,,,Not located in archive,none
 GAME-001,Full gameplay capture,video,PENDING,,,,,,,Not included; required to validate screens and flows,none
+GAME-002,May 2011 in-game screenshots,reference_images,REFERENCE_LOCATED,Inside Social Games / Social Networking Games,https://social-networking-games.blogspot.com/2011/05/large-animal-games-6waves-starz-look-to.html,2011-05-11,embedded images,3 screenshots,,,Direct gameplay screenshots embedded in contemporary article; bytes not downloaded or hashed,high
