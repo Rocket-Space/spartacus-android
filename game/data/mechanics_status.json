@@ -3,16 +3,31 @@
   "platform": "Android",
   "fidelity_target": "exact",
   "status": "prototype_only",
-  "source_limit": "The preservation archive contains no verified original client or game assets.",
+  "source_limit": "No verified original client or game assets are present in the inspected repository. Mechanics below are historical documentary evidence, not extracted game data.",
   "documented_mechanics": [
-    {"id":"ludus_management","status":"general_reference","details":"Administración del Ludus y rol de Lanista"},
-    {"id":"recruitment","status":"general_reference","details":"Reclutamiento con Denarii"},
-    {"id":"training","status":"general_reference","details":"Atributos Speed, Brawn y Vitality"},
-    {"id":"energy_influence","status":"general_reference","details":"Energía e influencia como recursos"},
-    {"id":"equipment","status":"general_reference","details":"Equipamiento y mejoras"},
-    {"id":"arena_combat","status":"general_reference","details":"Combates observados e interacción con el público"},
-    {"id":"social_allies","status":"general_reference","details":"Visitas, entrenamiento y regalos"},
-    {"id":"progression","status":"general_reference","details":"Recompensas y desbloqueo de arenas"}
+    {"id":"ludus_management","status":"secondary_sources_corroborated","details":"The player manages a Ludus/house and develops a roster of gladiators."},
+    {"id":"roster","status":"secondary_sources_corroborated","details":"Launch announcement reports a roster of up to nine gladiators; verify against direct gameplay evidence."},
+    {"id":"recruitment","status":"secondary_sources_corroborated","details":"Purchase/recruit gladiators and select one for each arena fight."},
+    {"id":"training","status":"secondary_sources_corroborated","details":"Train Speed, Brawn and Vitality."},
+    {"id":"energy","status":"secondary_sources_corroborated","details":"Arena fights consume energy; regeneration and exact caps/timers remain unverified."},
+    {"id":"influence","status":"secondary_sources_corroborated","details":"Influence is a spendable resource used for fight interventions and/or saving defeated gladiators."},
+    {"id":"arena_combat","status":"secondary_sources_corroborated","details":"Fights are mostly automated animated sequences; the player does not directly control attacks."},
+    {"id":"crowd_interaction","status":"secondary_sources_corroborated","details":"Cheer during own attacks/blocks and Jeer when the opponent hits; crowd favor affects rewards."},
+    {"id":"equipment","status":"secondary_sources_corroborated","details":"Weapons, armor and shields affect stats; equipment has finite uses and can be repaired."},
+    {"id":"fight_interventions","status":"single_secondary_source","details":"A walkthrough documents healing own fighter, dulling enemy weapon and poisoning enemy for Influence."},
+    {"id":"death_and_rescue","status":"secondary_sources_corroborated","details":"A defeated gladiator can die; Influence can be spent to spare the fighter."},
+    {"id":"arena_progression","status":"secondary_sources_corroborated","details":"Arenas contain divisions; winning required fights advances progression and awards prizes."},
+    {"id":"social_allies","status":"secondary_sources_corroborated","details":"Allies/friends can participate in healing, gifts and gladiator trading."}
   ],
-  "unverified": ["valores exactos","pantallas","navegación","fórmulas de combate","animaciones","sprites","música","efectos","voces","economía detallada"]
+  "unverified": [
+    "exact numeric values, caps, timers and costs",
+    "combat formulas, attack timing, hit probabilities and matchmaking",
+    "full roster, equipment catalogue and item statistics",
+    "exact screen layouts, navigation and transitions",
+    "sprites, backgrounds, textures, animations, audio, music and voices",
+    "complete arena/division structure and quest content",
+    "post-launch balance changes and final live version behavior"
+  ],
+  "implementation_policy": "Any unverified numeric rule or missing visual/audio asset implemented by this project must be labeled RECONSTRUCTION or PLACEHOLDER, never ORIGINAL_VERIFIED.",
+  "research_document": "docs/INVESTIGACION_MECANICAS.md"
 }
