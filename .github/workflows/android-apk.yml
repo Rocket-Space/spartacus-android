@@ -94,6 +94,9 @@ jobs:
       - name: Import project and parse scripts
         run: godot --headless --editor --path . --quit
 
+      - name: Launch main scene smoke test
+        run: godot --headless --path . --quit-after 5
+
       - name: Set Android version from CI run
         shell: bash
         run: |
