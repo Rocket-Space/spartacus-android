@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "title": "Spartacus: Gods of the Arena — historical equipment catalogue",
+  "source_snapshot": {
+    "source_id": "SRC-007",
+    "url": "https://spartacusthegamestrategy.blogspot.com/2011/02/limited-use-dealing-with-this-major.html",
+    "date": "2011-02-06",
+    "classification": "PLAYER_OBSERVATION",
+    "confidence": "medium",
+    "caveat": "Contemporary player guide. Exact list published as all items known to the author after a limited-use equipment change. Not proof of every later build or premium/reward item."
+  },
+  "currency": {
+    "denarii": "In-game currency",
+    "influence": "Secondary in-game currency"
+  },
+  "categories": {
+    "weapons": [
+      {
+        "id": "weapon_wood_gladius",
+        "name": "Wood Gladius",
+        "attack": 1,
+        "weight": "Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 2
+        },
+        "uses": 5,
+        "cost_per_use": 0.4
+      },
+      {
+        "id": "weapon_wood_sica",
+        "name": "Wood Sica",
+        "attack": 3,
+        "weight": "Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 16
+        },
+        "uses": 4,
+        "cost_per_use": 4
+      },
+      {
+        "id": "weapon_wood_spatha",
+        "name": "Wood Spatha",
+        "attack": 3,
+        "weight": "Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 35
+        },
+        "uses": 5,
+        "cost_per_use": 7
+      },
+      {
+        "id": "weapon_copper_gladius",
+        "name": "Copper Gladius",
+        "attack": 5,
+        "weight": "Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 95
+        },
+        "uses": 9,
+        "cost_per_use": 10.5
+      },
+      {
+        "id": "weapon_copper_sica",
+        "name": "Copper Sica",
+        "attack": 7,
+        "weight": "Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 120
+        },
+        "uses": 7,
+        "cost_per_use": 17.1
+      },
+      {
+        "id": "weapon_copper_spatha",
+        "name": "Copper Spatha",
+        "attack": 7,
+        "weight": "Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 154
+        },
+        "uses": 9,
+        "cost_per_use": 17.1
+      },
+      {
+        "id": "weapon_iron_gladius",
+        "name": "Iron Gladius",
+        "attack": 9,
+        "weight": "Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 300
+        },
+        "uses": 14,
+        "cost_per_use": 21.4
+      },
+      {
+        "id": "weapon_iron_sica",
+        "name": "Iron Sica",
+        "attack": 11,
+        "weight": "Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 325
+        },
+        "uses": 12,
+        "cost_per_use": 27
+      },
+      {
+        "id": "weapon_iron_spatha",
+        "name": "Iron Spatha",
+        "attack": 11,
+        "weight": "Very Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 360
+        },
+        "uses": 14,
+        "cost_per_use": 25.7
+      },
+      {
+        "id": "weapon_bronze_gladius",
+        "name": "Bronze Gladius",
+        "attack": 13,
+        "weight": "Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 1120
+        },
+        "uses": 18,
+        "cost_per_use": 62.2
+      },
+      {
+        "id": "weapon_bronze_sica",
+        "name": "Bronze Sica",
+        "attack": 15,
+        "weight": "Very Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 1260
+        },
+        "uses": 16,
+        "cost_per_use": 78.1
+      },
+      {
+        "id": "weapon_bronze_spatha",
+        "name": "Bronze Spatha",
+        "attack": 15,
+        "weight": "Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 1340
+        },
+        "uses": 18,
+        "cost_per_use": 74.4
+      }
+    ],
+    "armor": [
+      {
+        "id": "armor_linen",
+        "name": "Linen Armor",
+        "defense": 2,
+        "weight": "Very Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 64
+        },
+        "uses": 8,
+        "cost_per_use": 8
+      },
+      {
+        "id": "armor_leather",
+        "name": "Leather Armor",
+        "defense": 4,
+        "weight": "Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 128
+        },
+        "uses": 13,
+        "cost_per_use": 9.8
+      },
+      {
+        "id": "armor_copper",
+        "name": "Copper Armor",
+        "defense": 6,
+        "weight": "Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 490
+        },
+        "uses": 17,
+        "cost_per_use": 28.8
+      },
+      {
+        "id": "armor_bronze",
+        "name": "Bronze Armor",
+        "defense": 8,
+        "weight": "Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 1149
+        },
+        "uses": 21,
+        "cost_per_use": 54.7
+      },
+      {
+        "id": "armor_bronze_protectorate",
+        "name": "Bronze Protectorate",
+        "defense": 11,
+        "weight": "Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 2094
+        },
+        "uses": 25,
+        "cost_per_use": 83.7
+      }
+    ],
+    "shields": [
+      {
+        "id": "shield_wood_parma",
+        "name": "Wood Parma",
+        "attack": 0,
+        "defense": 1,
+        "weight": "Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 12
+        },
+        "uses": 10,
+        "cost_per_use": 1.2
+      },
+      {
+        "id": "shield_wood_scutum",
+        "name": "Wood Scutum",
+        "attack": 0,
+        "defense": 3,
+        "weight": "Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 38
+        },
+        "uses": 10,
+        "cost_per_use": 3.8
+      },
+      {
+        "id": "shield_copper_parma",
+        "name": "Copper Parma",
+        "attack": 1,
+        "defense": 2,
+        "weight": "Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 64
+        },
+        "uses": 14,
+        "cost_per_use": 4.5
+      },
+      {
+        "id": "shield_copper_scutum",
+        "name": "Copper Scutum",
+        "attack": 0,
+        "defense": 4,
+        "weight": "Very Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 160
+        },
+        "uses": 14,
+        "cost_per_use": 11.4
+      },
+      {
+        "id": "shield_iron_parma",
+        "name": "Iron Parma",
+        "attack": 1,
+        "defense": 3,
+        "weight": "Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 144
+        },
+        "uses": 18,
+        "cost_per_use": 8
+      },
+      {
+        "id": "shield_iron_scutum",
+        "name": "Iron Scutum",
+        "attack": 0,
+        "defense": 6,
+        "weight": "Very Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 480
+        },
+        "uses": 18,
+        "cost_per_use": 26.6
+      },
+      {
+        "id": "shield_spiked_iron_scutum",
+        "name": "Spiked Iron Scutum",
+        "attack": 2,
+        "defense": 6,
+        "weight": "Very Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 720
+        },
+        "uses": 20,
+        "cost_per_use": 36
+      },
+      {
+        "id": "shield_bronze_parma",
+        "name": "Bronze Parma",
+        "attack": 1,
+        "defense": 5,
+        "weight": "Very Light",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 694
+        },
+        "uses": 27,
+        "cost_per_use": 25.7
+      },
+      {
+        "id": "shield_bronze_scutum",
+        "name": "Bronze Scutum",
+        "attack": 0,
+        "defense": 8,
+        "weight": "Heavy",
+        "cost": {
+          "currency": "Denarii",
+          "amount": 996
+        },
+        "uses": 21,
+        "cost_per_use": 47.4
+      },
+      {
+        "id": "shield_spiked_bronze_scutum",
+        "name": "Spiked Bronze Scutum",
+        "attack": 3,
+        "defense": 8,
+        "weight": "Very Heavy",
+        "cost": {
+          "currency": "Influence",
+          "amount": 150
+        },
+        "uses": 21,
+        "cost_per_use": 7.1
+      }
+    ],
+    "helmets": [],
+    "boots": []
+  },
+  "counts": {
+    "weapons": 12,
+    "armor": 5,
+    "shields": 10,
+    "helmets_confirmed": 0,
+    "boots_confirmed": 0,
+    "total_confirmed_items": 27
+  },
+  "appearance_evidence": {
+    "source_url": "https://zireael07.wordpress.com/2011/09/15/spartacus-the-game-on-facebook-review/",
+    "date": "2011-09-15",
+    "classification": "CONTEMPORARY_REVIEW",
+    "verified_birthplaces": [
+      "Carthaginian",
+      "Thracian",
+      "Roman"
+    ],
+    "note": "The review says gladiators have different appearances but no cosmetic customization beyond weapons and armor. Birthplace labels are evidence for those named origins; do not infer a complete nationality list or make ethnicity a stat modifier.",
+    "customization_policy": "Use fixed, data-driven appearance presets per gladiator archetype/origin once visual evidence is collected. A user-facing face/hair editor is not historically verified."
+  },
+  "combat_path_evidence": {
+    "source_url": "https://zireael07.wordpress.com/2011/09/15/spartacus-the-game-on-facebook-review/",
+    "arena_order_partially_documented": [
+      "Paestum",
+      "Pompeii",
+      "Neapolis",
+      "Capua",
+      "Rome"
+    ],
+    "progression": "The review states Paestum is the only initially available arena; a division consists of five fights, and finishing a division advances the gladiator's maximum stats. Other contemporary player-guide text refers to progression through Pompeii, Neapolis, Capua and Rome.",
+    "uncertainty": "Exact division counts, opponent sequence, map/path artwork and unlock conditions by arena are not fully verified. Do not invent the route diagram or fill missing division numbers."
+  },
+  "unsupported_slots": {
+    "helmets": "A September 2011 review confirms helmets exist in the market, but the February 2011 item table does not list helmet names, stats, costs or durability. Research required.",
+    "boots": "No reviewed source currently confirms a boots equipment slot. Do not implement boots as an original category without new evidence."
+  },
+  "implementation_policy": "This file is an evidence catalogue, not an active balance database. Values must be selected by version before gameplay implementation. Keep source snapshot metadata attached to every item."
+}
