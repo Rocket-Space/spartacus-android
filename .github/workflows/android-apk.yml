@@ -144,6 +144,9 @@ jobs:
             build/Spartacus-Gods-of-the-Arena-Android.apk
             build/SHA256SUMS.txt
             INDEX_ARCHIVOS.csv
+            recursos/modelos/reconstruidos/*.glb
+            recursos/modelos/reconstruidos/asset_manifest.json
+            recursos/imagenes/equipamiento/*.png
           if-no-files-found: error
           retention-days: 30
 
