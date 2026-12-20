@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "status": "PARTIALLY_DOCUMENTED",
+  "flow_type": "arena_division_fights",
+  "sources": [
+    {
+      "url": "https://zireael07.wordpress.com/2011/09/15/spartacus-the-game-on-facebook-review/",
+      "date": "2011-09-15",
+      "claims": [
+        "Paestum initially available",
+        "division contains five fights",
+        "division completion raises maximum stats"
+      ]
+    },
+    {
+      "url": "https://spartacusthegamestrategy.blogspot.com/2011/02/",
+      "date": "2011-02",
+      "claims": [
+        "Paestum, Pompeii, Neapolis, Capua and Rome appear in player progression accounts"
+      ]
+    },
+    {
+      "url": "https://www.gameyum.com/facebook-games/106888-clash-with-other-gladiators-spartacus-on-facebook/",
+      "claims": [
+        "Arena progression through divisions; completing divisions unlocks next arena",
+        "opponents are matched rather than freely selected"
+      ]
+    }
+  ],
+  "arenas": [
+    {
+      "id": "paestum",
+      "name": "Paestum",
+      "sequence": 1,
+      "initially_available": true,
+      "unlock_condition": "STARTING_ARENA_CONFIRMED",
+      "division_count": null,
+      "fights_per_division": 5,
+      "confidence": "medium"
+    },
+    {
+      "id": "pompeii",
+      "name": "Pompeii",
+      "sequence": 2,
+      "initially_available": false,
+      "unlock_condition": "UNKNOWN",
+      "division_count": null,
+      "fights_per_division": 5,
+      "confidence": "medium"
+    },
+    {
+      "id": "neapolis",
+      "name": "Neapolis",
+      "sequence": 3,
+      "initially_available": false,
+      "unlock_condition": "UNKNOWN",
+      "division_count": null,
+      "fights_per_division": 5,
+      "confidence": "medium"
+    },
+    {
+      "id": "capua",
+      "name": "Capua",
+      "sequence": 4,
+      "initially_available": false,
+      "unlock_condition": "UNKNOWN",
+      "division_count": null,
+      "fights_per_division": 5,
+      "confidence": "medium"
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "sequence": 5,
+      "initially_available": false,
+      "unlock_condition": "UNKNOWN",
+      "division_count": null,
+      "fights_per_division": 5,
+      "confidence": "medium"
+    }
+  ],
+  "fight_sequence": {
+    "pre_fight": "Select arena/division and gladiator; opponent matching and odds display documented in later screenshots/reviews.",
+    "combat": "Automated animated gladiator-versus-gladiator sequence; player influence centers on crowd Cheer/Jeer and documented interventions, not direct movement control.",
+    "post_fight": "Results/rewards, equipment durability and possible death/rescue; exact rules are version-specific and incompletely verified."
+  },
+  "unknowns": [
+    "Exact arena unlock rules",
+    "Exact division counts",
+    "Exact opponent roster per fight",
+    "Path/map artwork",
+    "Matchmaking formula",
+    "Fight odds formula",
+    "All intervention costs by version"
+  ],
+  "implementation_guard": "Do not generate a linear road map or invent numbered divisions. Represent only verified arena order and five-fight division structure until primary evidence fills the gaps."
+}
