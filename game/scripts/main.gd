@@ -16,10 +16,19 @@ const C_GREEN := Color("#63834c")
 
 var snapshot: Dictionary = {}
 var status_label: Label
+var update_request: HTTPRequest
+var manual_update_check := false
+
+const RELEASES_API := "https://api.github.com/repos/Rocket-Space/spartacus-android/releases/latest"
 
 func _ready() -> void:
     _load_snapshot()
     _build_reference_screen()
+    update_request = HTTPRequest.new()
+    update_request.timeout = 12.0
+    add_child(update_request)
+    update_request.request_completed.connect(_on_update_check_completed)
+    call_deferred("_check_for_updates", false)
 
 func _load_snapshot() -> void:
     if not FileAccess.file_exists(SNAPSHOT_PATH):
@@ -110,6 +119,12 @@ func _build_title_bar() -> Control:
     archive_button.custom_minimum_size = Vector2(128, 38)
     archive_button.pressed.connect(_open_appearance_archive)
     row.add_child(archive_button)
+
+    var update_button := Button.new()
+    update_button.text = "CHECK UPDATES"
+    update_button.custom_minimum_size = Vector2(126, 38)
+    update_button.pressed.connect(func(): _check_for_updates(true))
+    row.add_child(update_button)
 
     return panel
 
@@ -369,3 +384,71 @@ func _style(background: Color, border: Color) -> StyleBoxFlat:
     style.content_margin_top = 8
     style.content_margin_bottom = 8
     return style
+
+func _check_for_updates(manual: bool = true) -> void:
+    if update_request == null:
+        return
+    if update_request.get_http_client_status() != HTTPClient.STATUS_DISCONNECTED:
+        if manual:
+            _show_update_message("La comprobación anterior todavía está en curso.")
+        return
+    manual_update_check = manual
+    var headers := ["Accept: application/vnd.github+json", "X-GitHub-Api-Version: 2022-11-28", "User-Agent: Spartacus-Android-Updater"]
+    var error := update_request.request(RELEASES_API, headers)
+    if error != OK and manual:
+        _show_update_message("No se pudo iniciar la comprobación. Revisa tu conexión.")
+
+func _on_update_check_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+    if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
+        if manual_update_check:
+            _show_update_message("No se pudo consultar GitHub (HTTP " + str(response_code) + "). Inténtalo más tarde.")
+        return
+    var parsed = JSON.parse_string(body.get_string_from_utf8())
+    if typeof(parsed) != TYPE_DICTIONARY:
+        if manual_update_check:
+            _show_update_message("GitHub devolvió información de versión no válida.")
+        return
+    var latest_tag := str(parsed.get("tag_name", "")).trim_prefix("v")
+    var current_version := str(ProjectSettings.get_setting("application/config/version", "0.1.0"))
+    if latest_tag.is_empty():
+        if manual_update_check:
+            _show_update_message("Todavía no hay una versión pública disponible.")
+        return
+    if _compare_versions(latest_tag, current_version) <= 0:
+        if manual_update_check:
+            _show_update_message("Ya tienes la versión más reciente: " + current_version + ".")
+        return
+    var download_url := str(parsed.get("html_url", ""))
+    for asset in parsed.get("assets", []):
+        if str(asset.get("name", "")).ends_with(".apk"):
+            download_url = str(asset.get("browser_download_url", download_url))
+            break
+    _show_update_available(current_version, latest_tag, download_url)
+
+func _compare_versions(left: String, right: String) -> int:
+    var a := left.split(".")
+    var b := right.split(".")
+    for i in range(maxi(a.size(), b.size())):
+        var av := int(a[i]) if i < a.size() else 0
+        var bv := int(b[i]) if i < b.size() else 0
+        if av > bv:
+            return 1
+        if av < bv:
+            return -1
+    return 0
+
+func _show_update_available(current_version: String, latest_version: String, download_url: String) -> void:
+    var dialog := ConfirmationDialog.new()
+    dialog.title = "Actualización disponible"
+    dialog.dialog_text = "Versión instalada: " + current_version + "\nNueva versión: " + latest_version + "\n\nSe abrirá el enlace de descarga del APK. Android solicitará confirmar la instalación; no desinstales la versión actual."
+    dialog.ok_button_text = "DESCARGAR"
+    dialog.confirmed.connect(func(): OS.shell_open(download_url))
+    add_child(dialog)
+    dialog.popup_centered()
+
+func _show_update_message(message: String) -> void:
+    var dialog := AcceptDialog.new()
+    dialog.title = "Actualizaciones"
+    dialog.dialog_text = message
+    add_child(dialog)
+    dialog.popup_centered()
