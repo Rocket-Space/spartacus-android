@@ -84,6 +84,20 @@ jobs:
       - name: Import project and parse scripts
         run: godot --headless --editor --path . --quit
 
+      - name: Set Android version from CI run
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="0.1.${GITHUB_RUN_NUMBER}"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          VERSION_CODE="$GITHUB_RUN_NUMBER"
+          sed -i "s|^config/version=.*|config/version=\\"$VERSION\\"|" project.godot
+          sed -i "s|^version/code=.*|version/code=$VERSION_CODE|" export_presets.cfg
+          sed -i "s|^version/name=.*|version/name=\\"$VERSION\\"|" export_presets.cfg
+          echo "Building version $VERSION (versionCode $VERSION_CODE)"
+
       - name: Export Android APK
         run: |
           mkdir -p build
