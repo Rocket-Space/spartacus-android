@@ -48,7 +48,6 @@ def bevel(obj, width=0.025, segments=2):
     mod = obj.modifiers.new("Soft forged edges", "BEVEL")
     mod.width = width
     mod.segments = segments
-    obj.modifiers.new("Weighted corner normals", "WEIGHTED_NORMAL")
     return obj
 
 def cube(name, loc, scale, mat, bevel_width=0.02):
