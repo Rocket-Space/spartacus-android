@@ -44,3 +44,4 @@ recursos/videos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CA
 tools/capture_android_ui.sh,project_source,.sh,text/x-shellscript,678,,PROJECT_FILE
 tools/compare_screenshots.py,project_source,.py,text/x-python,2054,,PROJECT_FILE
 tools/generate_file_index.py,project_source,.py,text/x-python,2358,,PROJECT_FILE
+recursos/referencias/referencias.csv,resource_other,.csv,text/csv,1437,,RESOURCE_CATALOG
