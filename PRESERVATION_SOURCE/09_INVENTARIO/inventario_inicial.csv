@@ -4,6 +4,7 @@ REF-002,Video,The Gladiators,STARZ,https://www.youtube.com/watch?v=fLfBCd6KG8I,R
 REF-003,Documentacion,Guia Gamezebo,Gamezebo,https://www.gamezebo.com/walkthroughs/spartacus-gods-of-the-arena-walkthrough/,REFERENCIA_SECUNDARIA,Mecanicas y progresion
 REF-004,Documentacion,Guia jugadores 2011,Blog,https://spartacusthegamestrategy.blogspot.com/,REFERENCIA_SECUNDARIA,Energia aliados regalos
 REF-005,Documentacion,Anuncio oficial,Starz/PR Newswire,https://www.prnewswire.com/news-releases/starz-digital-media-preps-for-return-of-spartacus-with-new-facebook-social-game-multimedia-ipad-script-app-112843584.html,REFERENCIA_OFICIAL,Descripcion del lanzamiento
-SWF-001,SWF,yo033.swf,CDN promocional,http://cdn.springboard.gorillanation.com/storage/xplayer/yo033.swf,PENDIENTE,Teaser; cliente no verificado
+SWF-001,SWF,yo033.swf,Springboard generic video player,http://cdn.springboard.gorillanation.com/storage/xplayer/yo033.swf,RECHAZADO_COMO_CLIENTE,La misma URL aparece como reproductor de vídeo Springboard en cobertura de Dead or Alive Paradise; sin vínculo con Spartacus
 AUD-001,Audio,Musica original,,,PENDIENTE,No localizada
 GAME-001,Gameplay,Captura completa,,,PENDIENTE,Requiere captura directa
+GAME-002,Gameplay screenshots,May 2011 screenshots,Inside Social Games / Social Networking Games,https://social-networking-games.blogspot.com/2011/05/large-animal-games-6waves-starz-look-to.html,REFERENCIA_GAMEPLAY,Artículo incrusta tres capturas del juego del 11-05-2011; descarga de imágenes pendiente
