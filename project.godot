@@ -11,12 +11,12 @@ config/features=PackedStringArray("4.3", "GL Compatibility")
 config/description="Evidence-led reconstruction of the Facebook game Spartacus: Gods of the Arena."
 
 [display]
-window/size/viewport_width=720
-window/size/viewport_height=1280
-window/size/window_width_override=360
-window/size/window_height_override=640
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=960
+window/size/window_height_override=540
 window/stretch/mode="canvas_items"
-window/handheld/orientation=1
+window/handheld/orientation=0
 
 [rendering]
 renderer/rendering_method="gl_compatibility"

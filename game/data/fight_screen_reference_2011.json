@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "RECONSTRUCTED_FROM_SCREENSHOT",
+  "description": "Valores visibles en la captura de referencia de la pantalla de combate previo (POMPEII DIVISION 4) aportada para la reconstruccion. No son valores canonicos de inicio ni formulas originales.",
+  "observed": {
+    "house_name": "THE HOUSE OF DIANE",
+    "ludus_rating_stars_filled": 3,
+    "ludus_rating_stars_total": 5,
+    "level": 10,
+    "denarii": 99087,
+    "influence": 900,
+    "arena": "POMPEII",
+    "division": 4,
+    "division_wins_shown": 8,
+    "division_wins_text": "8 of 10 Wins Achieved. Win 3 more to advance.",
+    "matchup_purse": 9900,
+    "player": {"name": "SPARTAN WARRIOR", "shield_level": 23, "speed": 36, "brawn": 4, "health": 100},
+    "opponent": {"name": "APOLLONARIOUS", "shield_level": 23, "speed": 100, "brawn": 4, "health": 90},
+    "actions": ["FIGHT", "FIND THE FIGHT"]
+  },
+  "implementation_notes": [
+    "El texto de avance se calcula como 10 - victorias (la captura muestra un valor que no coincide con 8 de 10).",
+    "La accion FIND THE FIGHT cambia el rival de la lista provisional.",
+    "Las reglas de combate, recompensas, desbloqueo de arenas y niveles son reconstruccion provisional."
+  ],
+  "provenance": "Captura adjunta por el usuario en la conversacion; sin fecha ni version verificada."
+}

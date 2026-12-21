@@ -1,47 +1,66 @@
 path,category,extension,mime_type,size_bytes,sha256,provenance_status
-.github/workflows/android-apk.yml,project_source,.yml,text/yaml,6880,,PROJECT_FILE
-PRESERVATION_SOURCE/00_DOCUMENTACION/README_PRINCIPAL.md,documentation_or_evidence,.md,text/markdown,1118,,PROJECT_FILE
-PRESERVATION_SOURCE/09_INVENTARIO/.gdignore,documentation_or_evidence,.gdignore,application/octet-stream,83,,PROJECT_FILE
-PRESERVATION_SOURCE/09_INVENTARIO/inventario_inicial.csv,documentation_or_evidence,.csv,text/csv,1602,,PROJECT_FILE
-README.md,project_file,.md,text/markdown,2026,,PROJECT_FILE
-docs/ANDROID_BUILD.md,documentation_or_evidence,.md,text/markdown,544,,PROJECT_FILE
-docs/ANDROID_UPDATES.md,documentation_or_evidence,.md,text/markdown,2028,,PROJECT_FILE
-docs/ARCHIVO_VISUAL_GLADIADORES.md,documentation_or_evidence,.md,text/markdown,3081,,PROJECT_FILE
-docs/AUDITORIA_VISUAL.md,documentation_or_evidence,.md,text/markdown,4172,,PROJECT_FILE
-docs/ESTADO_DE_EVIDENCIA.md,documentation_or_evidence,.md,text/markdown,1280,,PROJECT_FILE
-docs/FASE0_AUDITORIA.md,documentation_or_evidence,.md,text/markdown,7262,,PROJECT_FILE
-docs/FASE0_AUDITORIA_ACTUALIZADA.md,documentation_or_evidence,.md,text/markdown,9270,,PROJECT_FILE
-docs/FASE1_EVIDENCIA_ARTE_Y_CAPTURAS.md,documentation_or_evidence,.md,text/markdown,5966,,PROJECT_FILE
-docs/FASE1_HALLAZGOS_ADICIONALES.md,documentation_or_evidence,.md,text/markdown,9077,,PROJECT_FILE
-docs/INVENTARIO_EQUIPO_Y_APARIENCIAS.md,documentation_or_evidence,.md,text/markdown,5281,,PROJECT_FILE
-docs/INVESTIGACION_MECANICAS.md,documentation_or_evidence,.md,text/markdown,6161,,PROJECT_FILE
-docs/PLAN_RECONSTRUCCION.md,documentation_or_evidence,.md,text/markdown,592,,PROJECT_FILE
-docs/REFERENCIAS_VISUALES.md,documentation_or_evidence,.md,text/markdown,7832,,PROJECT_FILE
-evidence/.gdignore,evidence,.gdignore,application/octet-stream,77,,PROJECT_FILE
-evidence/asset_registry.csv,evidence,.csv,text/csv,960,,PROJECT_FILE
-evidence/equipment_catalog_2011_02.csv,evidence,.csv,text/csv,2799,,PROJECT_FILE
-evidence/research_sources.csv,evidence,.csv,text/csv,10433,,PROJECT_FILE
-export_presets.cfg,project_file,.cfg,text/plain,737,,PROJECT_FILE
-game/data/arena_progression_2011.json,project_source,.json,application/json,3120,,PROJECT_FILE
-game/data/equipment_catalog_2011_02.json,project_source,.json,application/json,10534,,PROJECT_FILE
-game/data/gladiator_appearance_profiles.json,project_source,.json,application/json,9701,,PROJECT_FILE
-game/data/mechanics_status.json,project_source,.json,application/json,3172,,PROJECT_FILE
-game/data/reference_snapshots.json,project_source,.json,application/json,1608,,PROJECT_FILE
-game/scenes/appearance_archive.tscn,project_source,.tscn,application/octet-stream,305,,PROJECT_FILE
-game/scenes/main.tscn,project_source,.tscn,application/octet-stream,278,,PROJECT_FILE
-game/scripts/appearance_archive.gd,project_source,.gd,application/octet-stream,5985,,PROJECT_FILE
-game/scripts/main.gd,project_source,.gd,application/octet-stream,17511,,PROJECT_FILE
-project.godot,project_file,.godot,application/octet-stream,959,,PROJECT_FILE
-recursos/README.md,resource_other,.md,text/markdown,,,"RESOURCE_CATALOG — new"
-recursos/audio/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
-recursos/imagenes/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
-recursos/modelos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
-recursos/placeholders/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
-recursos/reconstruidos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
-recursos/referencias/README.md,resource_other,.md,text/markdown,,,"RESOURCE_CATALOG — new"
-recursos/texturas/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
-recursos/videos/.gitkeep,resource_other,,application/octet-stream,0,,RESOURCE_CATALOG
-tools/capture_android_ui.sh,project_source,.sh,text/x-shellscript,678,,PROJECT_FILE
-tools/compare_screenshots.py,project_source,.py,text/x-python,2054,,PROJECT_FILE
-tools/generate_file_index.py,project_source,.py,text/x-python,2358,,PROJECT_FILE
-recursos/referencias/referencias.csv,resource_other,.csv,text/csv,1437,,RESOURCE_CATALOG
+.github/workflows/android-apk.yml,project_source,.yml,application/yaml,8912,bc1e7d538c37e7f3d19c86ebb6f6744440466898ba86cdff5d0c0b349bcfeae7,PROJECT_FILE — provenance not applicable
+PRESERVATION_SOURCE/00_DOCUMENTACION/README_PRINCIPAL.md,documentation_or_evidence,.md,text/markdown,1118,e8fa8ed6554d15649d9ee01ca233ebd2c7fab62a7df649475002a202f0ca33bd,PROJECT_FILE — provenance not applicable
+PRESERVATION_SOURCE/09_INVENTARIO/.gdignore,documentation_or_evidence,,application/octet-stream,83,4df83abe60c1cd83cecc0c307cb70e3d14e9d6968f1d74bdb6f8ea5f47268add,PROJECT_FILE — provenance not applicable
+PRESERVATION_SOURCE/09_INVENTARIO/inventario_inicial.csv,documentation_or_evidence,.csv,text/csv,1602,ad4fb33807ecd5ac3e29ede78ad24a088d241f0eb64285687b0c7e3023340a09,PROJECT_FILE — provenance not applicable
+README.md,project_file,.md,text/markdown,3234,2cff114bfa85bdce76bf7278fcefb15c713f87fcdf0d59c925ef41d215bffc3a,PROJECT_FILE — provenance not applicable
+docs/ANDROID_BUILD.md,documentation_or_evidence,.md,text/markdown,544,5b9b48279db50becd4c42039c7a7bc0d0e9d93c59016b60146b02db3fbf4c0a5,PROJECT_FILE — provenance not applicable
+docs/ANDROID_UPDATES.md,documentation_or_evidence,.md,text/markdown,2028,b1b8ebe9a7eddd86173c928c8b20170840d6dadb839eb8793e727a2a682e1f85,PROJECT_FILE — provenance not applicable
+docs/ARCHIVO_VISUAL_GLADIADORES.md,documentation_or_evidence,.md,text/markdown,3081,de098938713754862bae6079194d17969c02111439de181003968f923fd07ef8,PROJECT_FILE — provenance not applicable
+docs/AUDITORIA_VISUAL.md,documentation_or_evidence,.md,text/markdown,4172,c276442f4f78b5db4063f08e547381be5d86339c78378c91f6d8ba14a3dda578,PROJECT_FILE — provenance not applicable
+docs/ESTADO_DE_EVIDENCIA.md,documentation_or_evidence,.md,text/markdown,1280,ac17306987bf0bec6cd454c375f943143ab9f68bc041f1a4b534adb989bd8ae0,PROJECT_FILE — provenance not applicable
+docs/FASE0_AUDITORIA.md,documentation_or_evidence,.md,text/markdown,7262,b98055470d5d2cb81d56e1242f9f4faa8619af3007b3d70bd29df4a74ba7fac1,PROJECT_FILE — provenance not applicable
+docs/FASE0_AUDITORIA_ACTUALIZADA.md,documentation_or_evidence,.md,text/markdown,9270,64fa072eb7e2b5045fb889a43220d131d3305cfb241ae6c93cbc019cb1b2a73a,PROJECT_FILE — provenance not applicable
+docs/FASE1_EVIDENCIA_ARTE_Y_CAPTURAS.md,documentation_or_evidence,.md,text/markdown,5966,e0389172658ef325815e00205e43be96b30b0e59f9f56d77f23eeccc0062d3ea,PROJECT_FILE — provenance not applicable
+docs/FASE1_HALLAZGOS_ADICIONALES.md,documentation_or_evidence,.md,text/markdown,9077,3ab7fea83d757b1d5fc7f76eae55ff4138ff7765bf208e4072b2580451c94320,PROJECT_FILE — provenance not applicable
+docs/INVENTARIO_EQUIPO_Y_APARIENCIAS.md,documentation_or_evidence,.md,text/markdown,5281,c2c681b903214937ba9d9d994caf5e6b4f6b0c5e94db21d812f9840296f43adf,PROJECT_FILE — provenance not applicable
+docs/INVESTIGACION_MECANICAS.md,documentation_or_evidence,.md,text/markdown,6161,5790e07314d9fc7f0eda1215f38de2b5cbf855f137f253eb1ae5f430c17de26d,PROJECT_FILE — provenance not applicable
+docs/INVESTIGACION_SCRIPTS_MODELOS_AUDIO.md,documentation_or_evidence,.md,text/markdown,7721,74b5d05978cd6a730d771fb1f8d5219d7441fe738bce8cf15a6642ca27a96d63,PROJECT_FILE — provenance not applicable
+docs/PLAN_RECONSTRUCCION.md,documentation_or_evidence,.md,text/markdown,592,b91e1e4109479ac2460a758151ffc1f9419119164202ea5522ebe2766a0a233f,PROJECT_FILE — provenance not applicable
+docs/REFERENCIAS_VISUALES.md,documentation_or_evidence,.md,text/markdown,7832,efca4949180d8b9e4a2a26070ac3a23e87849ddeffd64e8736b264c68794a0f6,PROJECT_FILE — provenance not applicable
+evidence/.gdignore,documentation_or_evidence,,application/octet-stream,77,f427953c636ca7bd34336d2b8bffb092e3b4395ade6a51f73c9b0324a0747044,PROJECT_FILE — provenance not applicable
+evidence/asset_registry.csv,documentation_or_evidence,.csv,text/csv,2454,9f61e99e2691d4e8ec48c50b6bcdcae272616a69f939272da4f149c61a4b4b2b,PROJECT_FILE — provenance not applicable
+evidence/equipment_catalog_2011_02.csv,documentation_or_evidence,.csv,text/csv,2799,56e18d0b6e3415b2c16d8032c986e98c23e2ffb05568191e1a39cca30a25b452,PROJECT_FILE — provenance not applicable
+evidence/research_sources.csv,documentation_or_evidence,.csv,text/csv,10433,7e2fe5e22327d009c1759ac418ca2190dee39211a8b34366d30ceeba7afb5294,PROJECT_FILE — provenance not applicable
+export_presets.cfg,project_file,.cfg,application/octet-stream,737,f5b004d960718df886da57a73af113c0c8d801f0840b9457a2c3cefbe7b24221,PROJECT_FILE — provenance not applicable
+game/data/arena_progression_2011.json,project_source,.json,application/json,3120,f81046f4f151cd5f6fb43ce4a22e81ee214423557248c2b0a4973f13150ed3da,PROJECT_FILE — provenance not applicable
+game/data/equipment_catalog_2011_02.json,project_source,.json,application/json,10534,4e2eca5c8411530b27b4aeb1163bf9fe26b24e3dccdf67861988f1612c0ee2c2,PROJECT_FILE — provenance not applicable
+game/data/fight_screen_reference_2011.json,project_source,.json,application/json,1329,0a29576aa38d65e6b80af4496469f79cf59c4870a73c526600fba5a57c6d0f3c,PROJECT_FILE — provenance not applicable
+game/data/gladiator_appearance_profiles.json,project_source,.json,application/json,9701,d19c31c24c91b4e21d6914fa202cfe2a58490180e2f90ec3fc1672ea61b242d7,PROJECT_FILE — provenance not applicable
+game/data/mechanics_status.json,project_source,.json,application/json,3172,4bb84aad74bb485369d6f0e9e43b9752066a7c5ad4ff8449d0180e26541ce02d,PROJECT_FILE — provenance not applicable
+game/data/reference_snapshots.json,project_source,.json,application/json,1608,519624cefbeb2df2c6a028b1ee848fba5afdf69a0522ce52caa0eba8001b832c,PROJECT_FILE — provenance not applicable
+game/scenes/appearance_archive.tscn,project_source,.tscn,application/octet-stream,305,19f241ec286e788adcf9b97020b4252a935f22ffc074d2caf510a3056ecfa531,PROJECT_FILE — provenance not applicable
+game/scenes/main.tscn,project_source,.tscn,application/octet-stream,278,7d69dfaec5ad304476637d314a007493de3cec316d22362af480b5d5bb63567a,PROJECT_FILE — provenance not applicable
+game/scripts/appearance_archive.gd,project_source,.gd,application/octet-stream,5985,f2c3792e07cfc7d3126433383910d3d459d5ee06668fd7d386c59a45d7b883bb,PROJECT_FILE — provenance not applicable
+game/scripts/main.gd,project_source,.gd,application/octet-stream,51829,3f333edeae823795e6b5b23bda831bc05401395ce3853fc2f8b4ca737ed6538d,PROJECT_FILE — provenance not applicable
+game/tests/test_equipment.gd,project_source,.gd,application/octet-stream,524,b863ab33e100cd682522748b280da0f5057937586958ca6ba285ba752ec79758,PROJECT_FILE — provenance not applicable
+project.godot,project_file,.godot,application/octet-stream,959,7a83cd359c08b54aa08603c7b39b86a0528e29dc6e5f4849fc04eb5f9e7e45b5,PROJECT_FILE — provenance not applicable
+recursos/README.md,resource_other,.md,text/markdown,1882,c27f02cec6069a9fac3605f217bd0e6bccabb25d489f767a85dc8cd58e4cc063,RESOURCE_CATALOG — see recursos/README.md
+recursos/audio/.gitkeep,resource_other,,application/octet-stream,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,RESOURCE_CATALOG — see recursos/README.md
+recursos/audio/README.md,resource_other,.md,text/markdown,718,8ba4177dafa3256be0797bab4ece631fd08d11059697d6dc6301f704b10fa403,RESOURCE_CATALOG — see recursos/README.md
+recursos/imagenes/.gitkeep,resource_other,,application/octet-stream,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,RESOURCE_CATALOG — see recursos/README.md
+recursos/imagenes/equipamiento/README.md,resource_other,.md,text/markdown,321,a9672feda8faa869157063798d7457c16001b990c442c9feb6ccbccb2c5d2aff,RESOURCE_CATALOG — see recursos/README.md
+recursos/imagenes/gladiator_caburus.svg,image,.svg,image/svg+xml,5237,19c46c46983eb66b9d2826fe74f88c0d196e0e9f6c63b896b4aa6c07cb82f718,"UNVERIFIED_ASSET — add source URL, rights/status and SHA-256 review"
+recursos/imagenes/gladiator_gannicus.svg,image,.svg,image/svg+xml,5238,20da60f878fe9b5b766e8095ae9c0be20dd6ce17e6f2e6545565730fb4916736,"UNVERIFIED_ASSET — add source URL, rights/status and SHA-256 review"
+recursos/imagenes/gladiator_varro.svg,image,.svg,image/svg+xml,5235,f80d6c160ac5016e03c1b1a948dbc053bf75d6eeba6b2c7049ecb5edbeff3e03,"UNVERIFIED_ASSET — add source URL, rights/status and SHA-256 review"
+recursos/imagenes/reconstruidos/README.md,resource_other,.md,text/markdown,1065,ca9935b026a100604ae6e11e898f6a6572feb2d1306d7324b4705df7db310dfc,RESOURCE_CATALOG — see recursos/README.md
+recursos/imagenes/reconstruidos/arena_pompeii_bg.jpg,image,.jpg,image/jpeg,196058,c8f4be25375887376c4bb2a26d969dc6e9309c08041f59e047f2514c176e942b,"UNVERIFIED_ASSET — add source URL, rights/status and SHA-256 review"
+recursos/imagenes/reconstruidos/arena_pompeii_src.png,image,.png,image/png,1446608,9fd66027357c7abae4f7a5b855ae5a50bf668da0c481731ae6b799216073c110,"UNVERIFIED_ASSET — add source URL, rights/status and SHA-256 review"
+recursos/imagenes/reconstruidos/avatar_ludus.png,image,.png,image/png,76125,604e3dbddbbbd43c1aecd295e7b52262b6eb26f6130456f62ef47546194bf28d,"UNVERIFIED_ASSET — add source URL, rights/status and SHA-256 review"
+recursos/imagenes/reconstruidos/gladiator_apollonarious.png,image,.png,image/png,699304,eb1386ded8423d6914ee3719a0a4ea1cc7ca52de2a94638c86f104d68886dc10,"UNVERIFIED_ASSET — add source URL, rights/status and SHA-256 review"
+recursos/imagenes/reconstruidos/gladiator_apollonarious_src.png,image,.png,image/png,574168,400614a48754b83a7344ec7f242a9ab2efa345d3073bf110f49e681ae542d60b,"UNVERIFIED_ASSET — add source URL, rights/status and SHA-256 review"
+recursos/imagenes/reconstruidos/gladiator_spartan_src.png,image,.png,image/png,713508,53a78022f0cfdfe2da3ed7638c20f892a5fca3ab6633e4d98ee4d45411e9e78a,"UNVERIFIED_ASSET — add source URL, rights/status and SHA-256 review"
+recursos/imagenes/reconstruidos/gladiator_spartan_warrior.png,image,.png,image/png,874222,21f9ad2c873fdc7b67c698df4bdb3c68a88198df66132beabdb9b26560cc5d97,"UNVERIFIED_ASSET — add source URL, rights/status and SHA-256 review"
+recursos/modelos/.gitkeep,resource_other,,application/octet-stream,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,RESOURCE_CATALOG — see recursos/README.md
+recursos/modelos/README.md,resource_other,.md,text/markdown,872,fc7f2300c6c7c3099fb2d9008a3cd6806c198ff08aeaba56327febcdcae897d5,RESOURCE_CATALOG — see recursos/README.md
+recursos/placeholders/.gitkeep,resource_other,,application/octet-stream,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,RESOURCE_CATALOG — see recursos/README.md
+recursos/reconstruidos/.gitkeep,resource_other,,application/octet-stream,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,RESOURCE_CATALOG — see recursos/README.md
+recursos/referencias/README.md,resource_other,.md,text/markdown,1263,85d11e1ba1d9e1248886558ee79cf2df63acb432e1d0213692190675b5e173e8,RESOURCE_CATALOG — see recursos/README.md
+recursos/referencias/referencias.csv,resource_other,.csv,text/csv,1577,834e433d73ca2c23a42fc5729d7ea6d3f709469f422d586315fcd017794333c2,RESOURCE_CATALOG — see recursos/README.md
+recursos/texturas/.gitkeep,resource_other,,application/octet-stream,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,RESOURCE_CATALOG — see recursos/README.md
+recursos/videos/.gitkeep,resource_other,,application/octet-stream,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,RESOURCE_CATALOG — see recursos/README.md
+tools/blender/generate_equipment.py,project_source,.py,text/x-python,11267,e97c916376cdd5c4e33b48494808af65204354100c0e91e39424913913e080a4,PROJECT_FILE — provenance not applicable
+tools/capture_android_ui.sh,project_source,.sh,text/x-sh,678,9acd9f014842e88e4dfd27297e6b23092b631c95d463c32fc151b915b778cb0d,PROJECT_FILE — provenance not applicable
+tools/compare_screenshots.py,project_source,.py,text/x-python,2054,dfce83eb8c1ec1427feddf1e5f6297e08fa01fed3dd6b493ecbb7769327a51a7,PROJECT_FILE — provenance not applicable
+tools/generate_file_index.py,project_source,.py,text/x-python,2358,329ac99dfd78453566e2e492fc7d284162fc62d1c37a6b98a7e23fa52d6142f8,PROJECT_FILE — provenance not applicable
+tools/set_android_version.py,project_source,.py,text/x-python,1285,36a6c5269dbe9d9968e56019e20edd7955b57c28a119571b92c38569043173c1,PROJECT_FILE — provenance not applicable
