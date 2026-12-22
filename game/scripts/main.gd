@@ -59,6 +59,18 @@ const OPPONENTS := [
 
 const DIVISION_TARGET := 10
 const DIVISIONS_PER_ARENA := 3
+const ODDS_BASE := 45
+const CHANGE_ARENA_COST := 10
+const IMPROVE_ODDS_COST := 20
+const IMPROVE_ODDS_STEP := 5
+const IMPROVE_ODDS_MAX := 20
+const INTERVENTIONS := [
+	{"id": "heal", "label": "CURA A TU HÉROE", "cost": 40},
+	{"id": "groin", "label": "GOLPE EN LA INGLE", "cost": 15},
+	{"id": "sand", "label": "ARENA EN LOS OJOS", "cost": 15},
+	{"id": "dual", "label": "DUAL WEAPON", "cost": 30},
+	{"id": "poison", "label": "POISON OPPONENT", "cost": 60}
+]
 
 
 class CoinIcon extends Control:
@@ -174,6 +186,8 @@ var equipped_shield_id := ""
 var equipped_armor_id := ""
 var selected_weapon: Dictionary = {}
 var preview_model: Node3D
+var odds_boost := 0
+var arena_effects: Dictionary = {}
 
 func _process(delta: float) -> void:
 	if preview_model != null and is_instance_valid(preview_model) and active_tab == "arsenal":
@@ -632,7 +646,7 @@ func _build_arena() -> void:
 	margin.add_theme_constant_override("margin_left", 26)
 	margin.add_theme_constant_override("margin_right", 26)
 	margin.add_theme_constant_override("margin_top", 6)
-	margin.add_theme_constant_override("margin_bottom", 14)
+	margin.add_theme_constant_override("margin_bottom", 40)
 	root.add_child(margin)
 
 	var layout := VBoxContainer.new()
@@ -660,7 +674,7 @@ func _build_arena() -> void:
 	layout.add_child(subtitle)
 
 	var fighter: Dictionary = roster[selected_index]
-	var opponent: Dictionary = OPPONENTS[opponent_index]
+	var opponent := _effective_opponent()
 
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -672,7 +686,7 @@ func _build_arena() -> void:
 		ARENA_PLAYER_ART, str(fighter.get("name", "Gladiator")).to_upper(),
 		{"speed": int(fighter.get("speed", 1)), "brawn": int(fighter.get("brawn", 1)), "health": int(fighter.get("health", 100))},
 		int(fighter.get("level", 1))))
-	row.add_child(_build_purse_column())
+	row.add_child(_build_center_column())
 	row.add_child(_build_fighter_column(
 		ARENA_OPPONENT_ART, str(opponent.name),
 		{"speed": int(opponent.speed), "brawn": int(opponent.brawn), "health": int(opponent.health)},
@@ -681,38 +695,64 @@ func _build_arena() -> void:
 
 	var buttons := VBoxContainer.new()
 	buttons.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	buttons.add_theme_constant_override("separation", 8)
+	buttons.add_theme_constant_override("separation", 6)
 	layout.add_child(buttons)
 
 	var fight_button := Button.new()
 	fight_button.text = "FIGHT"
-	fight_button.custom_minimum_size = Vector2(300, 62)
+	fight_button.custom_minimum_size = Vector2(460, 46)
 	fight_button.focus_mode = Control.FOCUS_NONE
-	_style_action_button(fight_button, Color("#e3b244"), Color("#7a4d14"), Color("#2a1608"), 24)
+	_style_action_button(fight_button, Color("#e3b244"), Color("#7a4d14"), Color("#2a1608"), 22)
 	fight_button.disabled = energy < 1
 	fight_button.pressed.connect(_fight)
 	buttons.add_child(fight_button)
 
-	var find_button := Button.new()
-	find_button.text = "FIND THE FIGHT"
-	find_button.custom_minimum_size = Vector2(300, 36)
-	find_button.focus_mode = Control.FOCUS_NONE
-	_style_action_button(find_button, Color("#2aa3c4"), Color("#135a70"), Color("#f2fbff"), 14)
-	find_button.pressed.connect(_find_fight)
-	buttons.add_child(find_button)
+	var odds_buttons := HBoxContainer.new()
+	odds_buttons.add_theme_constant_override("separation", 8)
+	buttons.add_child(odds_buttons)
+
+	var change_button := Button.new()
+	change_button.text = "CAMBIAR ARENA · %d D" % CHANGE_ARENA_COST
+	change_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	change_button.custom_minimum_size = Vector2(0, 40)
+	change_button.focus_mode = Control.FOCUS_NONE
+	_style_action_button(change_button, Color("#8a4526"), Color("#3c1c0e"), Color("#f4e8d2"), 13)
+	change_button.disabled = denarii < CHANGE_ARENA_COST
+	change_button.pressed.connect(_change_arena)
+	odds_buttons.add_child(change_button)
+
+	var improve_button := Button.new()
+	improve_button.text = "MEJORA TU VENTAJA · %d D" % IMPROVE_ODDS_COST
+	improve_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	improve_button.custom_minimum_size = Vector2(0, 40)
+	improve_button.focus_mode = Control.FOCUS_NONE
+	_style_action_button(improve_button, Color("#2f6f4f"), Color("#123524"), Color("#f2fff6"), 13)
+	improve_button.disabled = denarii < IMPROVE_ODDS_COST or odds_boost >= IMPROVE_ODDS_MAX
+	improve_button.pressed.connect(_improve_odds)
+	odds_buttons.add_child(improve_button)
+
+	var nav := HBoxContainer.new()
+	nav.add_theme_constant_override("separation", 8)
+	buttons.add_child(nav)
 
 	var back := Button.new()
 	back.text = "LUDUS"
+	back.custom_minimum_size = Vector2(110, 32)
 	back.focus_mode = Control.FOCUS_NONE
-	back.custom_minimum_size = Vector2(96, 48)
-	_style_action_button(back, Color("#d5ad69"), Color("#5a3c16"), Color("#241408"), 16)
-	back.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	back.offset_left = 16
-	back.offset_top = -62
-	back.offset_right = 112
-	back.offset_bottom = -14
+	_style_action_button(back, Color("#d5ad69"), Color("#5a3c16"), Color("#241408"), 13)
 	back.pressed.connect(_show_tab.bind("ludus"))
-	root.add_child(back)
+	nav.add_child(back)
+
+	var find_button := Button.new()
+	find_button.text = "FIND THE FIGHT"
+	find_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	find_button.custom_minimum_size = Vector2(0, 32)
+	find_button.focus_mode = Control.FOCUS_NONE
+	_style_action_button(find_button, Color("#2aa3c4"), Color("#135a70"), Color("#f2fbff"), 13)
+	find_button.pressed.connect(_find_fight)
+	nav.add_child(find_button)
+
+	layout.add_child(_build_intervention_bar())
 
 func _arrow_button(text: String, callback: Callable, _align: int) -> Button:
 	var button := Button.new()
@@ -769,7 +809,7 @@ func _build_fighter_column(art_path: String, display_name: String, stats: Dictio
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	portrait.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	portrait.custom_minimum_size = Vector2(0, 200)
+	portrait.custom_minimum_size = Vector2(0, 150)
 	col.add_child(portrait)
 
 	var name_label := Label.new()
@@ -827,28 +867,83 @@ func _stat_bar_row(label_text: String, value: float, max_value: float, color: Co
 	row.add_child(val_label)
 	return row
 
-func _build_purse_column() -> VBoxContainer:
+func _build_center_column() -> VBoxContainer:
 	var col := VBoxContainer.new()
-	col.custom_minimum_size = Vector2(230, 0)
+	col.custom_minimum_size = Vector2(300, 0)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", 0)
+	col.add_theme_constant_override("separation", 2)
 	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+	var odds := Label.new()
+	odds.text = "%d%%" % _victory_odds()
+	odds.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	odds.add_theme_font_size_override("font_size", 40)
+	odds.add_theme_color_override("font_color", Color("#f1d18a"))
+	odds.add_theme_color_override("font_outline_color", Color("#2a0c06"))
+	odds.add_theme_constant_override("outline_size", 10)
+	col.add_child(odds)
+
+	var caption := Label.new()
+	caption.text = "PROBABILIDAD DE LA VICTORIA"
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.add_theme_font_size_override("font_size", 11)
+	caption.add_theme_color_override("font_color", Color("#dcc9a8"))
+	col.add_child(caption)
+
+	var summary := Label.new()
+	summary.text = "RESUMEN DE LOS PUNTOS DE VENTAJA"
+	summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	summary.add_theme_font_size_override("font_size", 12)
+	summary.add_theme_color_override("font_color", C_GOLD)
+	col.add_child(summary)
+
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	col.add_child(grid)
+	for entry in _odds_breakdown():
+		var name_label := Label.new()
+		name_label.text = str(entry.label)
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_label.add_theme_font_size_override("font_size", 12)
+		name_label.add_theme_color_override("font_color", C_MUTED)
+		grid.add_child(name_label)
+		var amount := int(entry.value)
+		var value_label := Label.new()
+		value_label.text = ("+%d%%" % amount) if amount >= 0 else ("%d%%" % amount)
+		value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		value_label.add_theme_font_size_override("font_size", 12)
+		var tint := Color("#9dc46a") if amount >= 0 else Color("#e07a5f")
+		value_label.add_theme_color_override("font_color", tint)
+		grid.add_child(value_label)
+
+	var formula_note := Label.new()
+	formula_note.text = "Fórmula reconstruida"
+	if odds_boost > 0:
+		formula_note.text += " · ventaja comprada +%d%%" % odds_boost
+	formula_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	formula_note.add_theme_font_size_override("font_size", 10)
+	formula_note.add_theme_color_override("font_color", Color("#8d7b64"))
+	col.add_child(formula_note)
+
 	var coins := CoinStack.new()
-	coins.custom_minimum_size = Vector2(124, 96)
+	coins.custom_minimum_size = Vector2(90, 48)
 	coins.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(coins)
+
 	var purse_label := Label.new()
 	purse_label.text = str(_current_purse())
 	purse_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	purse_label.add_theme_font_size_override("font_size", 34)
+	purse_label.add_theme_font_size_override("font_size", 28)
 	purse_label.add_theme_color_override("font_color", Color("#f1d18a"))
 	purse_label.add_theme_color_override("font_outline_color", Color("#2a0c06"))
 	purse_label.add_theme_constant_override("outline_size", 8)
 	col.add_child(purse_label)
+
 	var purse_caption := Label.new()
 	purse_caption.text = "MATCHUP PURSE"
 	purse_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	purse_caption.add_theme_font_size_override("font_size", 13)
+	purse_caption.add_theme_font_size_override("font_size", 12)
 	purse_caption.add_theme_color_override("font_color", Color("#dcc9a8"))
 	purse_caption.add_theme_color_override("font_outline_color", Color("#1c0806"))
 	purse_caption.add_theme_constant_override("outline_size", 5)
@@ -860,15 +955,192 @@ func _cycle_player(direction: int) -> void:
 		_set_status("Solo tienes un gladiador en tu Ludus.")
 		return
 	selected_index = wrapi(selected_index + direction, 0, roster.size())
+	_reset_arena_effects()
 	_save_game()
 	_show_tab("arena")
 	_set_status("Gladiador seleccionado: %s." % str(roster[selected_index].get("name", "Gladiador")))
 
 func _find_fight() -> void:
 	opponent_index = wrapi(opponent_index + 1, 0, OPPONENTS.size())
+	_reset_arena_effects()
 	_save_game()
 	_show_tab("arena")
 	_set_status("Nuevo rival: %s." % str(OPPONENTS[opponent_index].name))
+
+func _reset_arena_effects() -> void:
+	arena_effects = {}
+	odds_boost = 0
+
+func _weight_score(weight: String) -> int:
+	return {"Very Light": 0, "Light": 1, "Heavy": 2, "Very Heavy": 3}.get(weight, 0)
+
+func _find_equipped_item(item_id: String) -> Dictionary:
+	if item_id.is_empty():
+		return {}
+	for category in ["weapons", "shields", "armor"]:
+		var item := _get_equipment_item(str(category), item_id)
+		if not item.is_empty():
+			return item
+	return {}
+
+func _gear_totals() -> Dictionary:
+	var attack := 0
+	var defense := 0
+	var weight := 0
+	for item_id in [equipped_weapon_id, equipped_shield_id, equipped_armor_id]:
+		var item := _find_equipped_item(str(item_id))
+		attack += int(item.get("attack", 0))
+		defense += int(item.get("defense", 0))
+		weight += _weight_score(str(item.get("weight", "")))
+	return {"attack": attack, "defense": defense, "weight": weight}
+
+func _effective_opponent() -> Dictionary:
+	var source: Dictionary = OPPONENTS[opponent_index]
+	var opponent := {
+		"name": str(source.get("name", "RIVAL")),
+		"speed": int(source.get("speed", 50)),
+		"brawn": int(source.get("brawn", 5)),
+		"health": int(source.get("health", 90)),
+		"level": int(source.get("level", 1))
+	}
+	if bool(arena_effects.get("groin", false)):
+		opponent["brawn"] = maxi(0, int(opponent.get("brawn", 0)) - 2)
+	if bool(arena_effects.get("sand", false)):
+		opponent["speed"] = maxi(0, int(opponent.get("speed", 0)) - 20)
+	if bool(arena_effects.get("poison", false)):
+		opponent["health"] = maxi(10, int(opponent.get("health", 0)) - 30)
+	return opponent
+
+func _odds_breakdown() -> Array:
+	var fighter: Dictionary = roster[selected_index]
+	var opponent := _effective_opponent()
+	var gear := _gear_totals()
+	var attack_bonus := int(gear.attack)
+	if bool(arena_effects.get("dual", false)):
+		attack_bonus += 6
+	var own_speed := float(fighter.get("speed", 1))
+	var own_brawn := float(fighter.get("brawn", 1))
+	var own_vitality := float(fighter.get("vitality", 1))
+	var rival_speed := float(opponent.speed)
+	var rival_brawn := float(opponent.brawn)
+	var rival_health := float(opponent.health)
+	return [
+		{"label": "Velocidad", "value": clampi(roundi((own_speed - rival_speed) * 0.1), -8, 8)},
+		{"label": "Fuerza", "value": clampi(roundi(own_brawn - rival_brawn), -8, 8)},
+		{"label": "Vitalidad", "value": clampi(roundi(own_vitality - rival_health / 10.0), -8, 8)},
+		{"label": "Ataque", "value": clampi(roundi(float(attack_bonus) * 0.5), -8, 8)},
+		{"label": "Defensa", "value": clampi(roundi(float(gear.defense) * 0.5), -8, 8)},
+		{"label": "Movilidad", "value": clampi(3 - ceili(float(gear.weight) * 0.5), -4, 4)},
+		{"label": "Bono por victorias", "value": mini(8, roundi(float(fighter.get("wins", 0)) * 0.08))}
+	]
+
+func _victory_odds() -> int:
+	var total := ODDS_BASE + odds_boost
+	for entry in _odds_breakdown():
+		total += int(entry.value)
+	return clampi(total, 5, 95)
+
+func _change_arena() -> void:
+	if denarii < CHANGE_ARENA_COST:
+		_set_status("Necesitas %d denarios para cambiar de arena." % CHANGE_ARENA_COST)
+		return
+	denarii -= CHANGE_ARENA_COST
+	opponent_index = wrapi(opponent_index + 1, 0, OPPONENTS.size())
+	_reset_arena_effects()
+	_save_game()
+	_show_tab("arena")
+	var rival_name := str(OPPONENTS[opponent_index].name)
+	_set_status("Nuevo rival en la arena: %s. Coste: %d denarios." % [rival_name, CHANGE_ARENA_COST])
+
+func _improve_odds() -> void:
+	if odds_boost >= IMPROVE_ODDS_MAX:
+		_set_status("Ya alcanzaste la ventaja máxima comprada (%d%%)." % IMPROVE_ODDS_MAX)
+		return
+	if denarii < IMPROVE_ODDS_COST:
+		_set_status("Necesitas %d denarios para mejorar tu ventaja." % IMPROVE_ODDS_COST)
+		return
+	denarii -= IMPROVE_ODDS_COST
+	odds_boost += IMPROVE_ODDS_STEP
+	_save_game()
+	_show_tab("arena")
+	var summary := "Ventaja mejorada: +%d%% (probabilidad %d%%)." % [odds_boost, _victory_odds()]
+	_set_status("%s Coste: %d denarios." % [summary, IMPROVE_ODDS_COST])
+
+func _build_intervention_bar() -> PanelContainer:
+	var panel := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.08, 0.04, 0.03, 0.92)
+	style.border_color = Color("#5a3c16")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 8
+	style.content_margin_right = 8
+	style.content_margin_top = 5
+	style.content_margin_bottom = 5
+	panel.add_theme_stylebox_override("panel", style)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 3)
+	panel.add_child(col)
+	var caption := Label.new()
+	caption.text = "ACCIONES DE INTERVENCIÓN · INFLUENCIA"
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.add_theme_font_size_override("font_size", 10)
+	caption.add_theme_color_override("font_color", C_GOLD)
+	col.add_child(caption)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	col.add_child(row)
+	for entry in INTERVENTIONS:
+		var id := str(entry.id)
+		var cost := int(entry.cost)
+		var used := bool(arena_effects.get(id, false))
+		var button := Button.new()
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size = Vector2(0, 38)
+		button.focus_mode = Control.FOCUS_NONE
+		button.text = "%s\n%d" % [str(entry.label), cost]
+		if used:
+			button.text = "%s\nUSADO" % str(entry.label)
+		_style_action_button(button, Color("#5d2a1e"), Color("#2e130c"), Color("#f4e8d2"), 10)
+		button.disabled = used or influence < cost
+		button.pressed.connect(_use_intervention.bind(entry))
+		row.add_child(button)
+	return panel
+
+func _use_intervention(entry: Dictionary) -> void:
+	var id := str(entry.id)
+	var cost := int(entry.cost)
+	if bool(arena_effects.get(id, false)):
+		_set_status("Ya usaste %s en este enfrentamiento." % str(entry.label))
+		return
+	if id == "heal" and int(roster[selected_index].get("health", 100)) >= 100:
+		_set_status("Tu héroe ya tiene la salud al máximo.")
+		return
+	if influence < cost:
+		_set_status("No tienes influencia suficiente: %s cuesta %d." % [str(entry.label), cost])
+		return
+	influence -= cost
+	arena_effects[id] = true
+	var message := ""
+	match id:
+		"heal":
+			var fighter: Dictionary = roster[selected_index]
+			var before := int(fighter.get("health", 100))
+			fighter["health"] = mini(100, before + 25)
+			roster[selected_index] = fighter
+			message = "Curación: salud %d → %d" % [before, int(fighter.health)]
+		"groin":
+			message = "Golpe en la ingle: fuerza del rival -2"
+		"sand":
+			message = "Arena en los ojos: velocidad del rival -20"
+		"dual":
+			message = "Doble arma: ataque +6 para este combate"
+		"poison":
+			message = "Veneno: salud del rival -30"
+	_save_game()
+	_refresh_resources()
+	_show_tab("arena")
+	_set_status("%s (-%d influencia)." % [message, cost])
 
 func _fight() -> void:
 	_regenerate_energy()
@@ -877,11 +1149,13 @@ func _fight() -> void:
 		return
 	energy -= 1
 	var fighter: Dictionary = roster[selected_index]
-	var opponent: Dictionary = OPPONENTS[opponent_index]
+	var opponent := _effective_opponent()
 	var weapon := _get_equipment_item("weapons", equipped_weapon_id)
 	var shield := _get_equipment_item("shields", equipped_shield_id)
 	var armor := _get_equipment_item("armor", equipped_armor_id)
 	var attack_bonus := float(weapon.get("attack", 0)) + float(shield.get("attack", 0))
+	if bool(arena_effects.get("dual", false)):
+		attack_bonus += 6.0
 	var defense_rating := int(shield.get("defense", 0)) + int(armor.get("defense", 0))
 	var own_power := float(fighter.get("speed", 1)) * 0.35 + float(fighter.get("brawn", 1)) * 2.5 + float(fighter.get("health", 100)) * 0.08 + attack_bonus + float(defense_rating) * 0.5 + randf_range(-6.0, 6.0)
 	var opponent_power := float(opponent.speed) * 0.35 + float(opponent.brawn) * 2.5 + float(opponent.health) * 0.08 + randf_range(-6.0, 6.0)
@@ -899,6 +1173,10 @@ func _fight() -> void:
 
 	var purse := _current_purse()
 	var lines: Array = []
+	var used_interventions: Array = []
+	for entry in INTERVENTIONS:
+		if bool(arena_effects.get(str(entry.id), false)):
+			used_interventions.append(str(entry.label))
 	var health := int(fighter.get("health", 100))
 	var damage_taken := 0
 	if won:
@@ -927,6 +1205,10 @@ func _fight() -> void:
 		lines.append("%s falls to %s." % [str(fighter.get("name", "Gladiator")).to_upper(), str(opponent.name)])
 		lines.append("Health -%d. Train, rest or equip better gear and try again." % damage_taken)
 		lines.append("Reconstructed rule: no permanent death is applied in this prototype.")
+	if not used_interventions.is_empty():
+		var interventions_text := ", ".join(PackedStringArray(used_interventions))
+		lines.append("Intervenciones en el combate: %s." % interventions_text)
+	_reset_arena_effects()
 	roster[selected_index] = fighter
 	_save_game()
 	_refresh_resources()
