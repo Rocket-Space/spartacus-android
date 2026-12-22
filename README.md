@@ -9,7 +9,7 @@ Este repositorio contiene un prototipo inicial de gestión del Ludus y una canal
 Abrir `project.godot` con Godot 4.x (horizontal 1280×720) y ejecutar la escena principal.
 
 ## Pantalla de arena reconstruida
-La escena principal abre en la pantalla de combate previo inspirada en la captura «POMPEII DIVISION 4»: cabecera de la casa (avatar, Ludus Rating, nivel, denarios e influencia), dos gladiadores con SPEED/BRAWN/HEALTH, bolsa «MATCHUP PURSE», botones FIGHT y FIND THE FIGHT, y flecha de vuelta al Ludus. El arte nuevo está en `recursos/imagenes/reconstruidos/` (clasificación `RECONSTRUIDO`) y los valores de la captura en `game/data/fight_screen_reference_2011.json`. Las fórmulas de combate, la bolsa y el avance de división son reconstrucción provisional, no datos originales.
+La escena principal abre en el Ludus; el botón ARENAS lleva a la pantalla de combate previo inspirada en la captura «POMPEII DIVISION 4»: cabecera de la casa (avatar, Ludus Rating, nivel, denarios e influencia), dos gladiadores con SPEED/BRAWN/HEALTH, bolsa «MATCHUP PURSE», botones FIGHT y FIND THE FIGHT, y botón de vuelta al Ludus. El arte nuevo está en `recursos/imagenes/reconstruidos/` (clasificación `RECONSTRUIDO`) y los valores de la captura en `game/data/fight_screen_reference_2011.json`. Las fórmulas de combate, la bolsa y el avance de división son reconstrucción provisional, no datos originales.
 
 ## Compilación Android
 El workflow `Android APK` compila un APK de depuración y lo publica como artefacto de GitHub Actions. Ver `docs/ANDROID_BUILD.md`.

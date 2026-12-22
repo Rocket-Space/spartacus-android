@@ -188,7 +188,7 @@ func _ready() -> void:
 	energy_timer.timeout.connect(_on_energy_tick)
 	add_child(energy_timer)
 	energy_timer.start()
-	_show_tab("arena")
+	_show_tab("ludus")
 
 func _load_game() -> void:
 	var config := ConfigFile.new()
@@ -522,11 +522,19 @@ func _build_ludus() -> void:
 		training.add_child(button)
 
 	var arena_button := Button.new()
-	arena_button.text = "ENTRAR EN LA ARENA"
-	arena_button.custom_minimum_size.y = 52
-	arena_button.add_theme_color_override("font_color", C_GOLD)
+	arena_button.text = "ARENAS"
+	arena_button.custom_minimum_size = Vector2(0, 62)
+	arena_button.focus_mode = Control.FOCUS_NONE
+	_style_action_button(arena_button, Color("#e3b244"), Color("#7a4d14"), Color("#2a1608"), 24)
 	arena_button.pressed.connect(_show_tab.bind("arena"))
 	page.add_child(arena_button)
+
+	var arena_hint := Label.new()
+	arena_hint.text = "LUCHA TU CAMINO HACIA ROMA"
+	arena_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	arena_hint.add_theme_font_size_override("font_size", 13)
+	arena_hint.add_theme_color_override("font_color", C_MUTED)
+	page.add_child(arena_hint)
 
 func _build_roster() -> void:
 	page.add_child(_heading("TU ESCUELA DE GLADIADORES"))
@@ -694,14 +702,14 @@ func _build_arena() -> void:
 	buttons.add_child(find_button)
 
 	var back := Button.new()
-	back.text = "<"
+	back.text = "LUDUS"
 	back.focus_mode = Control.FOCUS_NONE
-	back.custom_minimum_size = Vector2(52, 48)
-	_style_action_button(back, Color("#d5ad69"), Color("#5a3c16"), Color("#241408"), 26)
+	back.custom_minimum_size = Vector2(96, 48)
+	_style_action_button(back, Color("#d5ad69"), Color("#5a3c16"), Color("#241408"), 16)
 	back.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	back.offset_left = 16
 	back.offset_top = -62
-	back.offset_right = 68
+	back.offset_right = 112
 	back.offset_bottom = -14
 	back.pressed.connect(_show_tab.bind("ludus"))
 	root.add_child(back)
